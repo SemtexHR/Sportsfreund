@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-
+require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/../config/jwt.php';
 
 /**
@@ -34,29 +34,68 @@ function getBearerToken(): ?string
 /**
  * Erzwingt einen gültigen JWT Access-Token und liefert das decodierte Payload zurück.
  */
+
 function requireAuth(): array
 {
     $token = getBearerToken();
+
     if ($token === null) {
-        http_response_code(401);
-        header('Content-Type: application/json; charset=utf-8');
-        echo json_encode([
-            'success' => false,
-            'error'   => 'Nicht autorisiert',
-        ]);
-        exit;
+        unauthorized();
     }
 
     $payload = verifyAccessToken($token);
+
     if ($payload === null || empty($payload['sub'])) {
-        http_response_code(401);
+        unauthorized();
+    }
+
+    try {
+        $pdo = getDbConnection();
+
+        $stmt = $pdo->prepare(
+            'SELECT pk_tokenID
+             FROM usertoken
+             WHERE token_hash = :token_hash
+             AND fk_userID = :user_id
+             AND expires_at > NOW()
+             LIMIT 1'
+        );
+
+        $stmt->execute([
+            'token_hash' => hashToken($token),
+            'user_id' => (int)$payload['sub'],
+        ]);
+
+        if (!$stmt->fetch()) {
+            unauthorized();
+        }
+
+    } catch (Throwable $e) {
+        error_log('Auth Middleware Error: ' . $e->getMessage());
+
+        http_response_code(500);
         header('Content-Type: application/json; charset=utf-8');
+
         echo json_encode([
             'success' => false,
-            'error'   => 'Nicht autorisiert',
+            'error' => 'Authentifizierung momentan nicht möglich',
         ]);
+
         exit;
     }
 
     return $payload;
+}
+
+function unauthorized(): never
+{
+    http_response_code(401);
+    header('Content-Type: application/json; charset=utf-8');
+
+    echo json_encode([
+        'success' => false,
+        'error' => 'Nicht autorisiert',
+    ]);
+
+    exit;
 }

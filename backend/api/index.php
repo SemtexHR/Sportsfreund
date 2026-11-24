@@ -10,7 +10,10 @@ $path = trim((string)$path, '/');
 
 $routes = [
     'POST' => [
-        'user' => __DIR__ . '/users/create-user.php',
+        'user'        => __DIR__ . '/users/create-user.php',
+        'user/login'  => __DIR__ . '/users/login-user.php',
+        'user/logout' => __DIR__ . '/users/logout-user.php',
+        'user/changepw' => __DIR__ . '/users/change-password.php',
     ],
     'DELETE' => [
         'user' => __DIR__ . '/users/delete-user.php',

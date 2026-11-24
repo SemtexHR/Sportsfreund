@@ -71,3 +71,7 @@ function verifyAccessToken(string $token): ?array
 
     return $payload;
 }
+function hashToken(string $token): string
+{
+    return hash('sha256', $token);
+}
