@@ -1,9 +1,15 @@
 RewriteEngine On
 
-# 1. API-Anfragen (/api/...) an /api/index.php weiterleiten
-RewriteRule ^api/ api/index.php [QSA,L]
+# 1. Alles ab /api (inkl. /api selbst) intern auf /api/index.php leiten
+RewriteRule ^api(?:/.*)?$ api/index.php [L,QSA]
 
-# 2. Alles andere (was nicht schon mit /src/ oder /api/ beginnt) intern nach /src/ leiten
-RewriteCond %{REQUEST_URI} !^/src/
-RewriteCond %{REQUEST_URI} !^/api/
+# 2. Wenn schon auf /src/ zugegriffen wird, nichts erneut umschreiben
+RewriteRule ^src/ - [L]
+
+# 3. Wurzelverzeichnis (/) auf /src/ leiten
+RewriteRule ^$ src/ [L]
+
+# 4. Bestehende Dateien/Ordner aus /src/ ausliefern
+RewriteCond %{DOCUMENT_ROOT}/src/%{REQUEST_URI} -f [OR]
+RewriteCond %{DOCUMENT_ROOT}/src/%{REQUEST_URI} -d
 RewriteRule ^(.*)$ src/$1 [L]

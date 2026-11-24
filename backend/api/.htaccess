@@ -1,0 +1,13 @@
+RewriteEngine On
+
+# Authorization-Header für JWT-Middleware (requireAuth) durchreichen
+RewriteCond %{HTTP:Authorization} ^(.*)
+RewriteRule .* - [e=HTTP_AUTHORIZATION:%1]
+
+# Falls die angeforderte Datei oder das Verzeichnis real existiert, direkt ausliefern
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Alle sonstigen Requests innerhalb /api an index.php übergeben
+RewriteRule ^ index.php [L,QSA]

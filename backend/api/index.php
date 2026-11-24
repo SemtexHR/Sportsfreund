@@ -1,0 +1,41 @@
+<?php
+declare(strict_types=1);
+
+header('Content-Type: application/json; charset=utf-8');
+
+$method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+$uriPath = parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) ?: '';
+$path = preg_replace('#^/api/?#', '', $uriPath);
+$path = trim((string)$path, '/');
+
+$routes = [
+    'POST' => [
+        'user' => __DIR__ . '/users/create-user.php',
+    ],
+    'DELETE' => [
+        'user' => __DIR__ . '/users/delete-user.php',
+    ],
+];
+
+if (isset($routes[$method][$path])) {
+    require $routes[$method][$path];
+    exit;
+}
+
+// Prüfen, ob der Pfad für eine andere Methode existiert -> 405 statt 404
+foreach ($routes as $allowedMethod => $methodRoutes) {
+    if (isset($methodRoutes[$path])) {
+        http_response_code(405);
+        echo json_encode([
+            'success' => false,
+            'error'   => 'Methode nicht erlaubt',
+        ]);
+        exit;
+    }
+}
+
+http_response_code(404);
+echo json_encode([
+    'success' => false,
+    'error'   => 'Endpoint nicht gefunden',
+]);
