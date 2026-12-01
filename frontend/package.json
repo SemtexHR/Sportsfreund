@@ -13,13 +13,17 @@
     "@fontsource/jersey-15": "^5.3.0",
     "@fontsource/poppins": "^5.3.0",
     "@gsap/react": "^2.1.2",
+    "@heroicons/react": "^2.2.0",
     "@tailwindcss/vite": "^4.3.5",
     "@tanstack/react-query": "^5.107.1",
     "@tanstack/react-router": "^1.170.46",
     "@tanstack/react-router-devtools": "^1.167.3",
+    "@types/leaflet": "^1.9.22",
     "gsap": "^3.15.1",
+    "leaflet": "^1.9.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-leaflet": "^5.0.0",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
