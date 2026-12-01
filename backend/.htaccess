@@ -1,6 +1,6 @@
 RewriteEngine On
 
-# 1. Alles ab /api (inkl. /api selbst) intern auf /api/index.php leiten
+# 1. Alles ab /src/api (inkl. /api selbst) intern auf /api/index.php leiten
 RewriteRule ^api(?:/.*)?$ api/index.php [L,QSA]
 
 # 2. Wenn schon auf /src/ zugegriffen wird, nichts erneut umschreiben
