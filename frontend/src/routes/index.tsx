@@ -7,9 +7,6 @@ export const Route = createFileRoute("/")({
   component: Landing,
 });
 
-
-
-
 function Landing() {
 
   useGSAP(() => {

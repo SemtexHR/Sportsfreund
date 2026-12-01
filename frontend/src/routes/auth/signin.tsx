@@ -5,5 +5,8 @@ export const Route = createFileRoute('/auth/signin')({
 })
 
 function RouteComponent() {
-  return <div>Hello "/auth/signin"!</div>
+  return <div className='bg-linear-to-b from-torquise-400 from-0% to-40% to-white  w-full h-full'>
+    <h1>Login </h1>
+
+  </div>
 }
