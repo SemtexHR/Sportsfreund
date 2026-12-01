@@ -6,14 +6,135 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use PHPUnit\Framework\TestCase;
 
+// Hilfsklassen
+class GET {
+    public function __construct(
+        public string $url,
+        public string $token
+    ){}
+
+    public function execute(): array{
+        $ch = curl_init($this->url);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+
+        curl_setopt($ch, CURLOPT_HTTPHEADER, [
+            "Authorization: Bearer " . $this->token,
+            "Accept: application/json"
+        ]);
+
+        $response = curl_exec($ch);
+        $curlError = curl_error($ch);
+
+        curl_close($ch);
+
+        // bei cURL Fehler, gib ein leeres Array zurück
+        if ($curlError) {
+            return [];
+        }
+
+        $data = json_decode($response, true);
+
+        // wenn kein Array zurückkommt, gib ein leeres Array zurück
+        if (!is_array($data)) {
+            return [];
+        }
+
+        return $data;
+    }
+}
+
+class POST {
+    public function __construct(
+        public string $url,
+        public string $token,
+        public array $data
+    ){}
+
+    public function execute(): array{
+        $ch = curl_init($this->url);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        
+        curl_setopt($ch, CURLOPT_POST, true);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($this->data));
+
+        curl_setopt($ch, CURLOPT_HTTPHEADER, [
+            "Authorization: Bearer " . $this->token,
+            "Content-Type: application/json",
+            "Accept: application/json"
+        ]);
+
+        $response = curl_exec($ch);
+        $curlError = curl_error($ch);
+
+        curl_close($ch);
+
+        // bei cURL Fehler, gib ein leeres Array zurück
+        if ($curlError) {
+            return [];
+        }
+
+        $data = json_decode($response, true);
+
+        // wenn kein Array zurückkommt, gib ein leeres Array zurück
+        if (!is_array($data)) {
+            return [];
+        }
+
+        return $data;
+    }
+}
+
+class DEL {
+    public function __construct(
+        public string $url,
+        public string $token
+    ){}
+
+    public function execute(): array{
+        $ch = curl_init($this->url);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        
+        curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "DELETE");
+
+        curl_setopt($ch, CURLOPT_HTTPHEADER, [
+            "Authorization: Bearer " . $this->token,
+            "Accept: application/json"
+        ]);
+
+        $response = curl_exec($ch);
+        $curlError = curl_error($ch);
+
+        curl_close($ch);
+
+        // bei cURL Fehler, gib ein leeres Array zurück
+        if ($curlError) {
+            return [];
+        }
+
+        $data = json_decode($response, true);
+
+        // wenn kein Array zurückkommt, gib ein leeres Array zurück
+        if (!is_array($data)) {
+            return [];
+        }
+
+        return $data;
+    }
+}
+
+// Testcases
+
 class ApiTests extends TestCase {
 
     // Anwesenheits Tests
     public function test_anwesenheiten_abfragen(): void {
-        $service = "";
-        $result = $service;
+        $service = new GET('', '');
+        $result = $service->execute();
 
         $this->assertIsArray($result);
+        $this->assertArrayHasKey('data', $result);
+
+        $result = $result['data'];
 
         $this->assertArrayHasKey('id', $result);
         $this->assertIsInt($result['id']);
@@ -26,8 +147,8 @@ class ApiTests extends TestCase {
     }
 
     public function test_anwesenheiten_austragen(): void {
-        $service = "";
-        $result = $service;
+        $service = new DEL('', '');
+        $result = $service->execute();
 
         $this->assertIsArray($result);
 
@@ -36,8 +157,9 @@ class ApiTests extends TestCase {
     }
 
     public function test_anwesenheiten_eintragen(): void {
-        $service = "";
-        $result = $service;
+        $data = [];
+        $service = new POST('', '', $data);
+        $result = $service->execute();
 
         $this->assertIsArray($result);
 
@@ -47,10 +169,16 @@ class ApiTests extends TestCase {
 
     // Sportplaetze Tests
     public function test_sportplaetze_abfragen_full(): void{
-        $service = "";
-        $result = $service;
+        $service = new GET('', '');
+        $result = $service->execute();
 
         $this->assertIsArray($result);
+        $this->assertArrayHasKey('data', $result);
+
+        $result = $result['data'];
+
+        $this->assertIsArray($result);
+
 
         foreach($result as $sportplatz){
             // Felder Prüfen
@@ -70,28 +198,46 @@ class ApiTests extends TestCase {
     }
 
     public function test_sportplaetze_abfragen_empty(): void{
-        $service = "";
-        $result = $service;
+        $service = new GET('', '');
+        $result = $service->execute();
+
+        $this->assertIsArray($result);
+        $this->assertArrayHasKey('data', $result);
+
+        $result = $result['data'];
 
         $this->assertIsArray($result);
         $this->assertEmpty($result);
     }
 
     public function test_sportplaetze_registrieren(): void{
-        $service = "";
-        $result = $service;
+        $data = [];
+        $service = new POST('', '', $data);
+        $result = $service->execute();
 
         $this->assertIsArray($result);
 
         $this->assertArrayHasKey('message', $result);
         $this->assertEquals('Sportplatz erstellt', $result['message']);
+
+        $this->assertArrayHasKey('data', $result);
+        $result = $result['data'];
+
+        $this->assertArrayHasKey('id', $result);
+        $this->assertIsInt($result['id']);
     }
 
     public function test_sportplaetze_suche_full_with_distance(): void{
-        $service = "";
-        $result = $service;
+        $service = new GET('', '');
+        $result = $service->execute();
 
         $this->assertIsArray($result);
+        $this->assertArrayHasKey('data', $result);
+
+        $result = $result['data'];
+
+        $this->assertIsArray($result);
+
 
         foreach($result as $sportplatz){
             // Felder Prüfen
@@ -115,10 +261,16 @@ class ApiTests extends TestCase {
     }
 
     public function test_sportplaetze_suche_full_without_distance(): void{
-        $service = "";
-        $result = $service;
+        $service = new GET('', '');
+        $result = $service->execute();
 
         $this->assertIsArray($result);
+        $this->assertArrayHasKey('data', $result);
+
+        $result = $result['data'];
+
+        $this->assertIsArray($result);
+
 
         foreach($result as $sportplatz){
             // Felder Prüfen
@@ -140,18 +292,23 @@ class ApiTests extends TestCase {
     }
 
     public function test_sportplaetze_suche_empty(): void{
-        $service = "";
-        $result = $service;
+        $service = new GET('', '');
+        $result = $service->execute();
+
+        $this->assertIsArray($result);
+        $this->assertArrayHasKey('data', $result);
+
+        $result = $result['data'];
 
         $this->assertIsArray($result);
         $this->assertEmpty($result);
     }
 
     // User Tests
-
     public function test_user_login_valid(): void{
-        $service = "";
-        $result = $service;
+        $data = [];
+        $service = new POST('', '', $data);
+        $result = $service->execute();
 
         $this->assertIsArray($result);
 
@@ -159,15 +316,16 @@ class ApiTests extends TestCase {
         $this->assertEquals('Anmeldung erfolgreich', $result['message']);
 
         $this->assertArrayHasKey('data', $result);
-        $data = $result['data'];
+        $result = $result['data'];
 
         $this->assertArrayHasKey('token', $result);
         $this->assertIsString($result['token']);
     }
 
     public function test_user_login_invalid(): void{
-        $service = "";
-        $result = $service;
+        $data = [];
+        $service = new POST('', '', $data);
+        $result = $service->execute();
 
         $this->assertIsArray($result);
 
@@ -176,8 +334,9 @@ class ApiTests extends TestCase {
     }
 
     public function test_user_logout(): void{
-        $service = "";
-        $result = $service;
+        $data = [];
+        $service = new POST('', '', $data);
+        $result = $service->execute();
 
         $this->assertIsArray($result);
 
@@ -186,8 +345,9 @@ class ApiTests extends TestCase {
     }
 
     public function test_user_password_aendern(): void{
-        $service = "";
-        $result = $service;
+        $data = [];
+        $service = new POST('', '', $data);
+        $result = $service->execute();
 
         $this->assertIsArray($result);
 
@@ -196,8 +356,9 @@ class ApiTests extends TestCase {
     }
 
     public function test_user_erstellen(): void{
-        $service = "";
-        $result = $service;
+        $data = [];
+        $service = new POST('', '', $data);
+        $result = $service->execute();
 
         $this->assertIsArray($result);
 
@@ -206,8 +367,8 @@ class ApiTests extends TestCase {
     }
 
     public function test_user_loeschen(): void{
-        $service = "";
-        $result = $service;
+        $service = new GET('', '');
+        $result = $service->execute();
 
         $this->assertIsArray($result);
 
