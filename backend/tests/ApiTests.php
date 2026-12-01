@@ -140,10 +140,10 @@ class ApiTests extends TestCase {
         $this->assertIsInt($result['id']);
 
         $this->assertArrayHasKey('zeit', $result);
-        $this->assertIsString('', $result['zeit']);
+        $this->assertIsString($result['zeit']);
 
         $this->assertArrayHasKey('personen', $result);
-        $this->assertIsInt('', $result['personen']);
+        $this->assertIsInt($result['personen']);
     }
 
     public function test_anwesenheiten_austragen(): void {
