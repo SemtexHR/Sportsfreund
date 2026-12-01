@@ -18,6 +18,7 @@ $routes = [
         'user/logout' => __DIR__ . '/users/logout-user.php',
         'user/changepw' => __DIR__ . '/users/change-password.php',
         'anwesenheit' => __DIR__ . '/anwesenheiten/create-anwesenheit.php',
+        'sportplaetze' => __DIR__ . '/sportplatz/create-sportplatz.php',
     ],
     'DELETE' => [
         'user' => __DIR__ . '/users/delete-user.php',
