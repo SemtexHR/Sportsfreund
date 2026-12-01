@@ -6,12 +6,12 @@ INSERT INTO user(name, passwort_hash) VALUES
     ("Scotty", "SHA2('beamMeUp01', 256)");
 
 INSERT INTO sportplatz(name, adresse, beschriebung, laengengrad, breitengrad, fk_erstellt_von) VALUES
-    ("Sportplatz Deitsch Wagram", "Hausfeldstraße 1, Deutsch Wagram", "gut", 42.1842, 18.4217, 1),
-    ("Sportplatz Seestadt Aschpern", "Memlinggasse 3, Wien", "prinzipiell gut, aber am AdW", 47.0815, 13.8465, 2),
-    ("Sportplatz Floridsdorf", "Jandagase 2, Wien", "sehr toll und die Lage perfekt", 44.4444, 21.7854, 2),
-    ("Sportplatz Stephansplatz", "Stephansplatz 1, Wien", "tolle Lage, bisschen viele Leute", 34.1234, 31.1596, 3),
-    ("Sportplatz Ballhausplatz", "Ballhausplatz 2, Wien", "gut, viele Sicherheitsleute", 19.7564, 24.7894, 4),
-    ("Sportplatz Langenlebarn", "Feldgasse 18, Langenlebarn", "sehr Laut wegen Flugzeugen", 29.7841, 31.7851, 5);
+    ("Sportplatz Deitsch Wagram", "Hausfeldstraße 1, Deutsch Wagram", "gut", 42.1842, 18.4217, (SELECT id FROM user WHERE name = 'James T. Kirk')),
+    ("Sportplatz Seestadt Aschpern", "Memlinggasse 3, Wien", "prinzipiell gut, aber am AdW", 47.0815, 13.8465, (SELECT id FROM user WHERE name = 'James T. Kirk')),
+    ("Sportplatz Floridsdorf", "Jandagase 2, Wien", "sehr toll und die Lage perfekt", 44.4444, 21.7854, (SELECT id FROM user WHERE name = 'James T. Kirk')),
+    ("Sportplatz Stephansplatz", "Stephansplatz 1, Wien", "tolle Lage, bisschen viele Leute", 34.1234, 31.1596, (SELECT id FROM user WHERE name = 'James T. Kirk')),
+    ("Sportplatz Ballhausplatz", "Ballhausplatz 2, Wien", "gut, viele Sicherheitsleute", 19.7564, 24.7894, (SELECT id FROM user WHERE name = 'Spock')),
+    ("Sportplatz Langenlebarn", "Feldgasse 18, Langenlebarn", "sehr Laut wegen Flugzeugen", 29.7841, 31.7851, (SELECT id FROM user WHERE name = 'James T. Kirk'));
 
 INSERT INTO anwesenheit(von_zeitpunkt, bis_zeitpunkt, fk_userID, fk_sportplatzID) VALUES
     ('2026-11-24 08:00:00', '2026-11-24 10:00:00', 1, 1),
