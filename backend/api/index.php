@@ -11,6 +11,9 @@ $path = trim((string)$path, '/');
 $routes = [
     'GET' => [
         'anwesenheit' =>  __DIR__ . '/anwesenheiten/get-anwesenheit.php',
+        'sportplaetze/suche' => __DIR__ . '/sportplatz/suche-sportplatz.php',
+        'sportplaetze' => __DIR__ . '/sportplatz/abfrage-sportplatz.php',
+
     ],
     'POST' => [
         'user'        => __DIR__ . '/users/create-user.php',
