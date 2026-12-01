@@ -9,14 +9,19 @@ $path = preg_replace('#^/api/?#', '', $uriPath);
 $path = trim((string)$path, '/');
 
 $routes = [
+    'GET' => [
+        'anwesenheit' =>  __DIR__ . '/anwesenheiten/get-anwesenheit.php',
+    ],
     'POST' => [
         'user'        => __DIR__ . '/users/create-user.php',
         'user/login'  => __DIR__ . '/users/login-user.php',
         'user/logout' => __DIR__ . '/users/logout-user.php',
         'user/changepw' => __DIR__ . '/users/change-password.php',
+        'anwesenheit' => __DIR__ . '/anwesenheiten/create-anwesenheit.php',
     ],
     'DELETE' => [
         'user' => __DIR__ . '/users/delete-user.php',
+        'anwesenheit' => __DIR__ . '/anwesenheiten/delete-anwesenheit.php',
     ],
 ];
 
