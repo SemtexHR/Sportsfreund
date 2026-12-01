@@ -8,7 +8,7 @@ const iconClass = "size-6 shrink-0";
 export default function Menu() {
 
   return (
-    <footer className="flex h-30 shrink-0 items-center justify-center bg-linear-to-t from-torquise-400 to-transparent font-poppins text-center text-white">
+    <footer className="flex h-30 shrink-0 items-center justify-center bg-linear-to-t from-torquise-400 to-transparent font-poppins text-center text-white z-10">
       <nav className="flex w-full max-w-md items-center justify-center gap-x-5 px-4">
         <Link to="/map" className={`${itemClass} w-20`}>
           <MapIcon className={iconClass}/>
