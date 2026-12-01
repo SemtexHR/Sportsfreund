@@ -46,8 +46,8 @@ class GET {
 class POST {
     public function __construct(
         public string $url,
-        public string $token,
-        public array $data
+        public array $data,
+        public string $token='nix'
     ){}
 
     public function execute(): array{
@@ -306,8 +306,11 @@ class ApiTests extends TestCase {
 
     // User Tests
     public function test_user_login_valid(): void{
-        $data = [];
-        $service = new POST('', '', $data);
+        $data = [
+            'username'=> 'NeuerUser',
+            'password'=> '1de6b83c8d97ee2d8eac4e4eddbb2b4639167d509baf12611a2a715705124436'
+        ];
+        $service = new POST('http://localhost/api/login', $data);
         $result = $service->execute();
 
         $this->assertIsArray($result);
@@ -323,8 +326,11 @@ class ApiTests extends TestCase {
     }
 
     public function test_user_login_invalid(): void{
-        $data = [];
-        $service = new POST('', '', $data);
+        $data = [
+            'username'=> 'NeuerUser',
+            'password'=> 'NeuerUserPW'
+        ];
+        $service = new POST('http://localhost/api/login', $data);
         $result = $service->execute();
 
         $this->assertIsArray($result);
@@ -335,7 +341,7 @@ class ApiTests extends TestCase {
 
     public function test_user_logout(): void{
         $data = [];
-        $service = new POST('', '', $data);
+        $service = new POST('http://localhost/api/logout', $data, 'c33dc36aabba2911179f054b74952e57a1aa615f1820e976e61dfc57a34550a4');
         $result = $service->execute();
 
         $this->assertIsArray($result);
@@ -345,8 +351,11 @@ class ApiTests extends TestCase {
     }
 
     public function test_user_password_aendern(): void{
-        $data = [];
-        $service = new POST('', '', $data);
+        $data = [
+            'old_password' => '55fb97acc96adbf6fd584dc6b757857c47151e81eec660e33cbb51876aa2f5cb',
+            'new_password' => '15832ab457d08b0e8353f082b1253d2d2386bc9613e57cd7e85000161e8cda22'
+        ];
+        $service = new POST('http://localhost/api/changepw', $data,'05c02f54391412553ae9c25fc58bd8011a01587e7fc560300019dd07b7dbab5a');
         $result = $service->execute();
 
         $this->assertIsArray($result);
@@ -356,8 +365,11 @@ class ApiTests extends TestCase {
     }
 
     public function test_user_erstellen(): void{
-        $data = [];
-        $service = new POST('', '', $data);
+        $data = [
+            'username' => 'NeuerUser',
+            'password'=> '1de6b83c8d97ee2d8eac4e4eddbb2b4639167d509baf12611a2a715705124436'
+        ];
+        $service = new POST('http://localhost/api/user', $data);
         $result = $service->execute();
 
         $this->assertIsArray($result);
@@ -367,7 +379,7 @@ class ApiTests extends TestCase {
     }
 
     public function test_user_loeschen(): void{
-        $service = new GET('', '');
+        $service = new DEL('http://localhost/api/user', '8fffed702e9c533f02afaa40ec78b8f930d43c58cf62af3781e5b2202b435e84');
         $result = $service->execute();
 
         $this->assertIsArray($result);

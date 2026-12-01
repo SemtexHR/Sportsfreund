@@ -56,14 +56,13 @@ try {
         exit;
     }
 
-    $passwordHash = password_hash($password, PASSWORD_DEFAULT);
 
     $insertStmt = $pdo->prepare(
         'INSERT INTO user (name, passwort_hash) VALUES (:name, :passwort_hash)'
     );
     $insertStmt->execute([
         'name'          => $username,
-        'passwort_hash' => $passwordHash,
+        'passwort_hash' => $password,
     ]);
 
     http_response_code(201);

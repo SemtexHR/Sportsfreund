@@ -75,10 +75,8 @@ try {
     }
 
     // Neues Passwort hashen
-    $newPasswordHash = password_hash(
-        $data['new_password'],
-        PASSWORD_DEFAULT
-    );
+    $newPasswordHash = $data['new_password'];
+     
 
     // Passwort aktualisieren
     $stmt = $pdo->prepare(

@@ -30,6 +30,8 @@ if ($userId <= 0) {
 try {
     $pdo = getDbConnection();
 
+    $stmt = $pdo->prepare('DELETE FROM usertoken WHERE fk_userID = :id');
+    $stmt->execute(['id' => $userId]);
     $stmt = $pdo->prepare('DELETE FROM user WHERE pk_userID = :id');
     $stmt->execute(['id' => $userId]);
 
