@@ -62,10 +62,7 @@ try {
     }
 
     // Altes Passwort überprüfen
-    if (!password_verify(
-        $data['old_password'],
-        $userData['passwort_hash']
-    )) {
+    if ($data['old_password'] != $userData['passwort_hash']) {
         http_response_code(403);
         echo json_encode([
             'success' => false,

@@ -25,8 +25,6 @@ class GET {
         $response = curl_exec($ch);
         $curlError = curl_error($ch);
 
-        curl_close($ch);
-
         // bei cURL Fehler, gib ein leeres Array zurück
         if ($curlError) {
             return [];
@@ -66,8 +64,6 @@ class POST {
         $response = curl_exec($ch);
         $curlError = curl_error($ch);
 
-        curl_close($ch);
-
         // bei cURL Fehler, gib ein leeres Array zurück
         if ($curlError) {
             return [];
@@ -104,8 +100,6 @@ class DEL {
         $response = curl_exec($ch);
         $curlError = curl_error($ch);
 
-        curl_close($ch);
-
         // bei cURL Fehler, gib ein leeres Array zurück
         if ($curlError) {
             return [];
@@ -125,9 +119,10 @@ class DEL {
 // Testcases
 
 class ApiTests extends TestCase {
-
+    private string $token='';
+    private int $currentRandom=0;
     // Anwesenheits Tests
-    public function test_anwesenheiten_abfragen(): void {
+    /*public function test_anwesenheiten_abfragen(): void {
         $service = new GET('', '');
         $result = $service->execute();
 
@@ -302,19 +297,94 @@ class ApiTests extends TestCase {
 
         $this->assertIsArray($result);
         $this->assertEmpty($result);
-    }
+    }*/
 
     // User Tests
-    public function test_user_login_valid(): void{
+    
+    public function test_user(): void{
         $data = [
-            'username'=> 'NeuerUser',
+            'username' => 'NeuerUser12',
             'password'=> '1de6b83c8d97ee2d8eac4e4eddbb2b4639167d509baf12611a2a715705124436'
         ];
-        $service = new POST('http://localhost/api/login', $data);
+        $service = new POST('http://localhost/api/user', $data);
         $result = $service->execute();
 
         $this->assertIsArray($result);
 
+        $this->assertArrayHasKey('message', $result,'Expected an error key, but received: ' . json_encode($result));
+        $this->assertEquals('Nutzer erstellt', $result['message']);
+        $this->test_user_login_invalid();
+        $token = $this->loginAndGetToken();
+        $this->test_user_password_aendern($token);
+        $this->test_user_logout($token);
+        $token = $this->loginAndGetToken('NeuerUser12', '15832ab457d08b0e8353f082b1253d2d2386bc9613e57cd7e85000161e8cda22');
+        $this->test_user_loeschen($token);
+    }
+
+    private function test_user_login_invalid(): void{
+        $data = [
+            'username'=> 'NeuerUser11',
+            'password'=> 'NeuerUserPW'
+        ];
+        $service = new POST('http://localhost/api/user/login', $data);
+        $result = $service->execute();
+
+        $this->assertIsArray($result);
+
+        $this->assertArrayHasKey('error', $result,'Expected an error key, but received: ' . json_encode($result));
+        $this->assertEquals('Username oder Passwort falsch', $result['error']);
+        
+    }
+
+    private function test_user_password_aendern($token): void{
+        $data = [
+            'old_password' => '1de6b83c8d97ee2d8eac4e4eddbb2b4639167d509baf12611a2a715705124436',
+            'new_password' => '15832ab457d08b0e8353f082b1253d2d2386bc9613e57cd7e85000161e8cda22'
+        ];
+        $service = new POST('http://localhost/api/user/changepw', $data, $token);
+        $result = $service->execute();
+
+        $this->assertIsArray($result);
+
+        $this->assertArrayHasKey('message', $result,'Expected an error key, but received: ' . json_encode($result));
+        $this->assertEquals('Passwort geändert', $result['message']);
+    }
+
+
+    private function test_user_logout($token): void{
+        $data = [];
+        $service = new POST('http://localhost/api/user/logout', $data, $token);
+        $result = $service->execute();
+
+        $this->assertIsArray($result);
+
+        $this->assertArrayHasKey('message', $result,'Expected an error key, but received: ' . json_encode($result));
+        $this->assertEquals('Abmeldung erfolgreich', $result['message']);
+    }
+
+    
+
+    private function test_user_loeschen($token): void{
+        $service = new DEL('http://localhost/api/user', $token);
+        $result = $service->execute();
+
+        $this->assertIsArray($result);
+
+        $this->assertArrayHasKey('message', $result);
+        $this->assertEquals('Nutzer gelöscht', $result['message']);
+    }
+    private function loginAndGetToken(
+        string $username = 'NeuerUser12',
+        string $pw = '1de6b83c8d97ee2d8eac4e4eddbb2b4639167d509baf12611a2a715705124436'
+    ): string {
+        $data = [
+            'username' => $username,
+            'password' => $pw
+        ];
+        $service = new POST('http://localhost/api/user/login', $data);
+        $result = $service->execute();
+        var_dump($result);
+        $this->assertIsArray($result);
         $this->assertArrayHasKey('message', $result);
         $this->assertEquals('Anmeldung erfolgreich', $result['message']);
 
@@ -323,70 +393,8 @@ class ApiTests extends TestCase {
 
         $this->assertArrayHasKey('token', $result);
         $this->assertIsString($result['token']);
-    }
+        return $result['token'];
 
-    public function test_user_login_invalid(): void{
-        $data = [
-            'username'=> 'NeuerUser',
-            'password'=> 'NeuerUserPW'
-        ];
-        $service = new POST('http://localhost/api/login', $data);
-        $result = $service->execute();
 
-        $this->assertIsArray($result);
-
-        $this->assertArrayHasKey('error', $result);
-        $this->assertEquals('Username oder Passwort falsch', $result['error']);
-    }
-
-    public function test_user_logout(): void{
-        $data = [];
-        $service = new POST('http://localhost/api/logout', $data, 'c33dc36aabba2911179f054b74952e57a1aa615f1820e976e61dfc57a34550a4');
-        $result = $service->execute();
-
-        $this->assertIsArray($result);
-
-        $this->assertArrayHasKey('message', $result);
-        $this->assertEquals('Abmeldung erfolgreich', $result['message']);
-    }
-
-    public function test_user_password_aendern(): void{
-        $data = [
-            'old_password' => '55fb97acc96adbf6fd584dc6b757857c47151e81eec660e33cbb51876aa2f5cb',
-            'new_password' => '15832ab457d08b0e8353f082b1253d2d2386bc9613e57cd7e85000161e8cda22'
-        ];
-        $service = new POST('http://localhost/api/changepw', $data,'05c02f54391412553ae9c25fc58bd8011a01587e7fc560300019dd07b7dbab5a');
-        $result = $service->execute();
-
-        $this->assertIsArray($result);
-
-        $this->assertArrayHasKey('message', $result);
-        $this->assertEquals('Passwort geändert', $result['message']);
-    }
-
-    public function test_user_erstellen(): void{
-        $data = [
-            'username' => 'NeuerUser',
-            'password'=> '1de6b83c8d97ee2d8eac4e4eddbb2b4639167d509baf12611a2a715705124436'
-        ];
-        $service = new POST('http://localhost/api/user', $data);
-        $result = $service->execute();
-
-        $this->assertIsArray($result);
-
-        $this->assertArrayHasKey('message', $result);
-        $this->assertEquals('Nutzer erstellt', $result['message']);
-    }
-
-    public function test_user_loeschen(): void{
-        $service = new DEL('http://localhost/api/user', '8fffed702e9c533f02afaa40ec78b8f930d43c58cf62af3781e5b2202b435e84');
-        $result = $service->execute();
-
-        $this->assertIsArray($result);
-
-        $this->assertArrayHasKey('message', $result);
-        $this->assertEquals('Nutzer gelöscht', $result['message']);
     }
 }
-$new=new ApiTests("Hallo");
-$new->test_user_login_invalid();

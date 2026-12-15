@@ -52,7 +52,8 @@ try {
     $stmt->execute(['name' => $username]);
     $user = $stmt->fetch();
 
-    if (!$user || !password_verify($password, $user['passwort_hash'])) {
+
+    if (!$user || $password != $user['passwort_hash']) {
         http_response_code(401);
         echo json_encode([
             'success' => false,

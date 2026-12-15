@@ -1,7 +1,7 @@
 <?php
 
 $host = 'mariadb';
-$db   = 'app_db';
+$db   = 'sportsfreund';
 $user = 'app_user';
 $pass = 'app_secret';
 
