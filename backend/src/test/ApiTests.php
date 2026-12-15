@@ -160,11 +160,16 @@ class ApiTests extends TestCase {
 
         $this->assertArrayHasKey('message');
         $this->assertEquals('Anwesenheit erfolgreich eingetragen', $result['message']);
-    }
+    }*/
+    public function test_sportplaetze(): void{
+        $token = $this->loginAndGetToken('NeuerUser', '1de6b83c8d97ee2d8eac4e4eddbb2b4639167d509baf12611a2a715705124436');
+        $this->test_sportplaetze_abfragen_full($token);
 
+    }
     // Sportplaetze Tests
-    public function test_sportplaetze_abfragen_full(): void{
-        $service = new GET('', '');
+    private function test_sportplaetze_abfragen_full($token): void{
+
+        $service = new GET('URL', $token);
         $result = $service->execute();
 
         $this->assertIsArray($result);
@@ -297,7 +302,7 @@ class ApiTests extends TestCase {
 
         $this->assertIsArray($result);
         $this->assertEmpty($result);
-    }*/
+    }
 
     // User Tests
     
