@@ -29,7 +29,7 @@ if (mb_strlen($name) < 2) {
     http_response_code(400);
     echo json_encode([
         'success' => false,
-        'error' => 'Ungültige Parameter'
+        'error' => 'Ungültige Parameter: Name'
     ]);
     exit;
 }
@@ -39,7 +39,7 @@ if (($breitengrad === null) !== ($laengengrad === null)) {
     http_response_code(400);
     echo json_encode([
         'success' => false,
-        'error' => 'Ungültige Parameter'
+        'error' => 'Ungültige Parameter: Sowohl Länge als auch Breite angeben'
     ]);
     exit;
 }
@@ -54,7 +54,7 @@ if ($mitStandort) {
         http_response_code(400);
         echo json_encode([
             'success' => false,
-            'error' => 'Ungültige Parameter'
+            'error' => 'Ungültige Parameter: Position'
         ]);
         exit;
     }
@@ -73,7 +73,7 @@ if ($mitStandort) {
         http_response_code(400);
         echo json_encode([
             'success' => false,
-            'error' => 'Ungültige Parameter'
+            'error' => 'Ungültige Parameter: Position'
         ]);
         exit;
     }
@@ -98,7 +98,7 @@ try {
     http_response_code(400);
     echo json_encode([
         'success' => false,
-        'error' => 'Ungültige Parameter'
+        'error' => 'Ungültige Parameter: Zeit'
     ]);
     exit;
 }

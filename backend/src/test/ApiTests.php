@@ -162,14 +162,22 @@ class ApiTests extends TestCase {
         $this->assertEquals('Anwesenheit erfolgreich eingetragen', $result['message']);
     }*/
     public function test_sportplaetze(): void{
-        $token = $this->loginAndGetToken('NeuerUser', '1de6b83c8d97ee2d8eac4e4eddbb2b4639167d509baf12611a2a715705124436');
+        $this->test_user_erstellen('Test_User_Sportplatz');
+        $token = $this->loginAndGetToken('Test_User_Sportplatz', '1de6b83c8d97ee2d8eac4e4eddbb2b4639167d509baf12611a2a715705124436');
+        $this->test_sportplaetze_registrieren($token);
         $this->test_sportplaetze_abfragen_full($token);
+        $this->test_sportplaetze_abfragen_empty($token);
+        $this->test_sportplaetze_suche_empty($token);
+        $this->test_sportplaetze_suche_full_without_distance($token);
+        $this->test_sportplaetze_suche_full_with_distance($token);
+        $this->test_user_loeschen($token);
+
 
     }
     // Sportplaetze Tests
     private function test_sportplaetze_abfragen_full($token): void{
 
-        $service = new GET('URL', $token);
+        $service = new GET('http://localhost/api/sportplaetze?laengengrad=48.2246486&breitengrad=16.5014224&umkreis=10', $token);
         $result = $service->execute();
 
         $this->assertIsArray($result);
@@ -197,8 +205,8 @@ class ApiTests extends TestCase {
         }
     }
 
-    public function test_sportplaetze_abfragen_empty(): void{
-        $service = new GET('', '');
+    private function test_sportplaetze_abfragen_empty($token): void{
+        $service = new GET('http://localhost/api/sportplaetze?laengengrad=48.2246486&breitengrad=0&umkreis=10', $token);
         $result = $service->execute();
 
         $this->assertIsArray($result);
@@ -210,11 +218,16 @@ class ApiTests extends TestCase {
         $this->assertEmpty($result);
     }
 
-    public function test_sportplaetze_registrieren(): void{
-        $data = [];
-        $service = new POST('', '', $data);
+    private function test_sportplaetze_registrieren($token): void{
+        $data = [
+            'name' => 'Albershausen Sportplatz',
+            'beschreibung' => 'Besta Plaz Oida',
+            'breitengrad' => 48.2274749,
+            'laengengrad' => 16.5170196
+        ];
+        $service = new POST('http://localhost/api/sportplaetze', $data, $token);
         $result = $service->execute();
-
+        
         $this->assertIsArray($result);
 
         $this->assertArrayHasKey('message', $result);
@@ -227,8 +240,8 @@ class ApiTests extends TestCase {
         $this->assertIsInt($result['id']);
     }
 
-    public function test_sportplaetze_suche_full_with_distance(): void{
-        $service = new GET('', '');
+    private function test_sportplaetze_suche_full_with_distance($token): void{
+        $service = new GET('http://localhost/api/sportplaetze/suche?laengengrad=48.2246486&breitengrad=16.5014224&name=Albers', $token);
         $result = $service->execute();
 
         $this->assertIsArray($result);
@@ -238,7 +251,7 @@ class ApiTests extends TestCase {
 
         $this->assertIsArray($result);
 
-
+        var_dump($result);
         foreach($result as $sportplatz){
             // Felder Prüfen
             $this->assertArrayHasKey('id', $sportplatz);
@@ -260,8 +273,8 @@ class ApiTests extends TestCase {
         }
     }
 
-    public function test_sportplaetze_suche_full_without_distance(): void{
-        $service = new GET('', '');
+    private function test_sportplaetze_suche_full_without_distance($token): void{
+        $service = new GET('http://localhost/api/sportplaetze/suche?name=Albers', $token);
         $result = $service->execute();
 
         $this->assertIsArray($result);
@@ -291,10 +304,11 @@ class ApiTests extends TestCase {
         }
     }
 
-    public function test_sportplaetze_suche_empty(): void{
-        $service = new GET('', '');
+    private function test_sportplaetze_suche_empty($token): void{
+        $service = new GET('http://localhost/api/sportplaetze/suche?name=niemandmagsport', $token);
         $result = $service->execute();
 
+        var_dump($result);
         $this->assertIsArray($result);
         $this->assertArrayHasKey('data', $result);
 
@@ -307,9 +321,18 @@ class ApiTests extends TestCase {
     // User Tests
     
     public function test_user(): void{
+        $this->test_user_erstellen();
+        $this->test_user_login_invalid();
+        $token = $this->loginAndGetToken();
+        $this->test_user_password_aendern($token);
+        $this->test_user_logout($token);
+        $token = $this->loginAndGetToken('NeuerUser12', '15832ab457d08b0e8353f082b1253d2d2386bc9613e57cd7e85000161e8cda22');
+        $this->test_user_loeschen($token);
+    }
+    private function test_user_erstellen($username='NeuerUser12',$pw='1de6b83c8d97ee2d8eac4e4eddbb2b4639167d509baf12611a2a715705124436'): void{
         $data = [
-            'username' => 'NeuerUser12',
-            'password'=> '1de6b83c8d97ee2d8eac4e4eddbb2b4639167d509baf12611a2a715705124436'
+            'username' => $username,
+            'password'=> $pw
         ];
         $service = new POST('http://localhost/api/user', $data);
         $result = $service->execute();
@@ -318,12 +341,6 @@ class ApiTests extends TestCase {
 
         $this->assertArrayHasKey('message', $result,'Expected an error key, but received: ' . json_encode($result));
         $this->assertEquals('Nutzer erstellt', $result['message']);
-        $this->test_user_login_invalid();
-        $token = $this->loginAndGetToken();
-        $this->test_user_password_aendern($token);
-        $this->test_user_logout($token);
-        $token = $this->loginAndGetToken('NeuerUser12', '15832ab457d08b0e8353f082b1253d2d2386bc9613e57cd7e85000161e8cda22');
-        $this->test_user_loeschen($token);
     }
 
     private function test_user_login_invalid(): void{
@@ -388,7 +405,6 @@ class ApiTests extends TestCase {
         ];
         $service = new POST('http://localhost/api/user/login', $data);
         $result = $service->execute();
-        var_dump($result);
         $this->assertIsArray($result);
         $this->assertArrayHasKey('message', $result);
         $this->assertEquals('Anmeldung erfolgreich', $result['message']);
