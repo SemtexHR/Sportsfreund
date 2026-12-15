@@ -121,7 +121,7 @@ export default function Calendar({ onDateSelect }: CalendarProps) {
                 rounded-md text-xs transition-colors
                 ${!isCurrentMonth ? "opacity-40" : ""}
                 ${isSelected
-                  ? "bg-torquise-400 text-white"
+                  ? "bg-coral-400 text-white"
                   : "hover:bg-coral-200"}
               `}
             >
@@ -136,10 +136,22 @@ export default function Calendar({ onDateSelect }: CalendarProps) {
 }
 
 function RouteComponent() {
+  const [date, setDate] = useState<Date | null>(new Date());
+  //const [time, setTime] = useState("12:30");
+
   return (
   <div>
     <HeaderGradient title='Anwesenheit eintragen'/>
+    <div>
+      <h2>Kalender</h2>
+      <Calendar onDateSelect={(selectedDate) => {setDate(selectedDate);}}/>
+    </div>
+    <div>
+      <h2>Uhrzeit</h2>
       
+    </div>
+
+    {data && (<p>Ausgewähltes Datum:{date.toLocaleDateString("de-DE")}</p>)}
   </div>
   );
 }
