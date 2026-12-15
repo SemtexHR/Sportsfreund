@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'DELETE') {
 $user = requireAuth();
 
 // Query-Parameter auslesen
-$sportplatzId = $_GET['sportplatz_id'] ?? null;
+$sportplatzId = $_GET['id'] ?? null;
 $von = $_GET['von'] ?? null;
 $bis = $_GET['bis'] ?? null;
 
@@ -37,7 +37,7 @@ if (
     http_response_code(400);
     echo json_encode([
         'success' => false,
-        'error' => 'Ungültige Parameter'
+        'error' => 'Ungültige Parameter: Vorhandenheit'
     ]);
     exit;
 }
@@ -63,7 +63,7 @@ try {
     http_response_code(400);
     echo json_encode([
         'success' => false,
-        'error' => 'Ungültige Parameter'
+        'error' => 'Ungültige Parameter: Zeit'
     ]);
     exit;
 }

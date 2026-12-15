@@ -34,7 +34,7 @@ if (
     http_response_code(400);
     echo json_encode([
         'success' => false,
-        'error' => 'Ungültige Parameter'
+        'error' => 'Ungültige Parameter: ID oder Vorhandenheit'
     ]);
     exit;
 }
@@ -62,7 +62,7 @@ try {
     http_response_code(400);
     echo json_encode([
         'success' => false,
-        'error' => 'Ungültige Parameter'
+        'error' => 'Ungültige Parameter: Zeit'
     ]);
     exit;
 }

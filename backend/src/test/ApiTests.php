@@ -119,16 +119,39 @@ class DEL {
 // Testcases
 
 class ApiTests extends TestCase {
-    private string $token='';
-    private int $currentRandom=0;
+
     // Anwesenheits Tests
-    /*public function test_anwesenheiten_abfragen(): void {
-        $service = new GET('', '');
+    public function test_anwesenheit(): void {
+        $this->test_user_erstellen('TUA_1');
+        $this->test_user_erstellen('TUA_2');
+        $this->test_user_erstellen('TUA_3');
+        $t1 = $this->loginAndGetToken('TUA_1');
+        $t2 = $this->loginAndGetToken('TUA_2');
+        $t3 = $this->loginAndGetToken('TUA_3');
+        $data = [
+            'name' => 'Testplatz',
+            'beschreibung' => 'Test',
+            'breitengrad' => 48.2080838,
+            'laengengrad' => 16.3715166
+        ];
+        $service = new POST('http://localhost/api/sportplaetze', $data, $t1);
+        $result = $service->execute();
+        $id = $result["data"]["id"];
+        $this->test_anwesenheiten_eintragen($t1, $id);
+        $this->test_anwesenheiten_eintragen($t2, $id);
+        $this->test_anwesenheiten_abfragen($t3, $id);
+        $this->test_anwesenheiten_austragen($t1, $id);
+        $this->test_user_loeschen($t1);
+        $this->test_user_loeschen($t2);
+        $this->test_user_loeschen($t3);
+    }
+    private function test_anwesenheiten_abfragen($token,$id): void {
+        $service = new GET('http://localhost/api/anwesenheit?zeit=2026-12-15%2017:00:00&id=' . $id, $token);
         $result = $service->execute();
 
         $this->assertIsArray($result);
         $this->assertArrayHasKey('data', $result);
-
+        
         $result = $result['data'];
 
         $this->assertArrayHasKey('id', $result);
@@ -141,26 +164,30 @@ class ApiTests extends TestCase {
         $this->assertIsInt($result['personen']);
     }
 
-    public function test_anwesenheiten_austragen(): void {
-        $service = new DEL('', '');
+    private function test_anwesenheiten_austragen($token,$id): void {
+        $service = new DEL('http://localhost/api/anwesenheit?von=2026-12-15%2016:30:00&bis=2026-12-15%2017:30:00&id=' . $id, $token);
         $result = $service->execute();
-
+        var_dump($result);
         $this->assertIsArray($result);
 
-        $this->assertArrayHasKey('message');
+        $this->assertArrayHasKey('message',$result);
         $this->assertEquals('Anwesenheit erfolgreich ausgetragen', $result['message']);
     }
 
-    public function test_anwesenheiten_eintragen(): void {
-        $data = [];
-        $service = new POST('', '', $data);
+    private function test_anwesenheiten_eintragen($token,$id): void {
+        $data = [
+            'von' => '2026-12-15 16:30:00',
+            'bis' => '2026-12-15 17:30:00',
+            'sportplatz_id' => $id
+        ];
+        $service = new POST('http://localhost/api/anwesenheit', $data, $token);
         $result = $service->execute();
-
+        
         $this->assertIsArray($result);
 
-        $this->assertArrayHasKey('message');
+        $this->assertArrayHasKey('message',$result);
         $this->assertEquals('Anwesenheit erfolgreich eingetragen', $result['message']);
-    }*/
+    }
     public function test_sportplaetze(): void{
         $this->test_user_erstellen('Test_User_Sportplatz');
         $token = $this->loginAndGetToken('Test_User_Sportplatz', '1de6b83c8d97ee2d8eac4e4eddbb2b4639167d509baf12611a2a715705124436');
@@ -251,7 +278,6 @@ class ApiTests extends TestCase {
 
         $this->assertIsArray($result);
 
-        var_dump($result);
         foreach($result as $sportplatz){
             // Felder Prüfen
             $this->assertArrayHasKey('id', $sportplatz);
@@ -308,7 +334,6 @@ class ApiTests extends TestCase {
         $service = new GET('http://localhost/api/sportplaetze/suche?name=niemandmagsport', $token);
         $result = $service->execute();
 
-        var_dump($result);
         $this->assertIsArray($result);
         $this->assertArrayHasKey('data', $result);
 
