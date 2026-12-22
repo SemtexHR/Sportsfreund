@@ -1,0 +1,13 @@
+RewriteEngine On
+
+# Authorization Header für JWT weiterreichen
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+# Existierende Dateien und Verzeichnisse nicht umschreiben
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [END]
+
+# Sonstige Requests an den API-Router
+RewriteRule ^ index.php [END,QSA]

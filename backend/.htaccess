@@ -1,0 +1,15 @@
+RewriteEngine On
+
+# API-Requests an den API-Router weiterleiten
+RewriteRule ^api(?:/.*)?$ src/api/index.php [END,QSA]
+
+# Bereits auf src befindliche Requests nicht erneut umschreiben
+RewriteRule ^src/ - [END]
+
+# Root auf src weiterleiten
+RewriteRule ^$ src/ [END]
+
+# Existierende Dateien und Verzeichnisse aus src ausliefern
+RewriteCond %{DOCUMENT_ROOT}/src/$1 -f [OR]
+RewriteCond %{DOCUMENT_ROOT}/src/$1 -d
+RewriteRule ^(.*)$ src/$1 [END]
