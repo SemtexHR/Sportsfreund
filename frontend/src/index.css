@@ -25,6 +25,9 @@ body,
   .btn {
     @apply rounded-[5px] bg-coral-400 hover:bg-coral-200;
   }
+  .btnsec {
+    @apply rounded-[5px] bg-coral-400 hover:bg-gray-300;
+  }
 
   .iconClass {
     @apply size-6 shrink-0;
