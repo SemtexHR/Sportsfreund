@@ -26,7 +26,7 @@ async function handleLogin(payload: LoginProps) {
   try{
     token = await loginRequest(payload); 
   } catch (err) {
-    return "Login fehlgeschlagen";
+    return err instanceof Error ? err.message : "Login fehlgeschlagen";
   }
 
   localStorage.setItem("auth_token", token);
