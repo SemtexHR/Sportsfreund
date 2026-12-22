@@ -1,28 +1,49 @@
 @import "tailwindcss";
-@import '@fontsource/poppins';
-@import '@fontsource/jersey-15';
+@import "@fontsource/poppins";
+@import "@fontsource/jersey-15";
 
-
-html, body, #root {
+html,
+body,
+#root {
   height: 100%;
 }
 
-@theme{
-    --color-torquise-400: #2D97A9;
-    --color-coral-400: #F1794E;
-    --color-coral-200: #EBAF99;
-    --color-danger: #C02E2E;
+@theme {
+  --color-torquise-400: #2d97a9;
+  --color-turquise-600: #186d7c;
+  --color-coral-400: #f1794e;
+  --color-coral-200: #ebaf99;
+  --color-danger: #c02e2e;
 
-    --font-jersey: 'Jersey 15', serif;
-    --font-poppins: 'Poppins', sans-serif;
+  --font-jersey: "Jersey 15", serif;
+  --font-poppins: "Poppins", sans-serif;
 
-    --rounded-spf: 5px;
+  --rounded-spf: 5px;
 }
 
-
 @layer components {
+  .btn {
+    @apply rounded-[5px] bg-coral-400 hover:bg-coral-200;
+  }
 
-    .btn{
-        @apply rounded-[5px] bg-coral-400 hover:bg-coral-200;
-        }
+  .iconClass {
+    @apply size-6 shrink-0;
+  }
+
+  .itemClass {
+    @apply flex flex-col items-center justify-center gap-1 h-16 rounded-[5px] text-center leading-none transition-all;
+  }
+}
+
+.place-popup .leaflet-popup-content-wrapper {
+  @apply rounded-xl bg-transparent p-0 shadow-none;
+}
+
+.place-popup .leaflet-popup-content {
+  @apply m-0;
+  width: auto !important;
+}
+
+.place-popup .leaflet-popup-tip {
+  @apply bg-white;
 }
