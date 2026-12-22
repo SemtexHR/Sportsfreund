@@ -167,7 +167,7 @@ class ApiTests extends TestCase {
     private function test_anwesenheiten_austragen($token,$id): void {
         $service = new DEL('http://localhost/api/anwesenheit?von=2026-12-15%2016:30:00&bis=2026-12-15%2017:30:00&id=' . $id, $token);
         $result = $service->execute();
-        var_dump($result);
+        
         $this->assertIsArray($result);
 
         $this->assertArrayHasKey('message',$result);

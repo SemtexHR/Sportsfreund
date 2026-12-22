@@ -1,0 +1,388 @@
+Auflistung der Ordnerpfade für Volume Windows-SSD
+Volumeseriennummer : 1E0F-40D3
+C:.
+|   .gitignore
+|   docker-compose.yml
+|   dockerfile.backend
+|   dockerfile.frontend
+|   dockerfile.save
+|   README.md
+|   struktur.txt
+|   
++---backend
+|   |   .htaccess
+|   |   .phpunit.result.cache
+|   |   composer.json
+|   |   composer.lock
+|   |   phpunit.xml
+|   |   
+|   +---database
+|   |       SPF_Datenbank_inserts.sql
+|   |       SPF_Datenbank_v1.sql
+|   |       
+|   +---src
+|   |   |   index.php
+|   |   |   jwt_test.php
+|   |   |   
+|   |   +---api
+|   |   |   |   .htaccess
+|   |   |   |   index.php
+|   |   |   |   
+|   |   |   +---anwesenheiten
+|   |   |   |       create-anwesenheit.php
+|   |   |   |       delete-anwesenheit.php
+|   |   |   |       get-anwesenheit.php
+|   |   |   |       
+|   |   |   +---config
+|   |   |   |       db.php
+|   |   |   |       jwt.php
+|   |   |   |       
+|   |   |   +---middleware
+|   |   |   |       auth_middleware.php
+|   |   |   |       
+|   |   |   +---sportplatz
+|   |   |   |       abfrage-sportplatz.php
+|   |   |   |       create-sportplatz.php
+|   |   |   |       suche-sportplatz.php
+|   |   |   |       
+|   |   |   \---users
+|   |   |           change-password.php
+|   |   |           create-user.php
+|   |   |           delete-user.php
+|   |   |           login-user.php
+|   |   |           logout-user.php
+|   |   |           
+|   |   \---test
+|   |           ApiTests.php
+|   |           
+|   +---tests
+|   |       ApiTests.php
+|   |       
+|   \---vendor
+|       +---composer
+|       \---firebase
+|           \---php-jwt
+|               \---src
++---frontend
+|   |   .gitignore
+|   |   bun.lock
+|   |   index.html
+|   |   package.json
+|   |   README.md
+|   |   tsconfig.app.json
+|   |   tsconfig.json
+|   |   tsconfig.node.json
+|   |   vite.config.ts
+|   |   
+|   +---.vscode
+|   |       extensions.json
+|   |       settings.json
+|   |       
+|   +---.zed
+|   |       settings.json
+|   |       
+|   +---public
+|   |       favicon.svg
+|   |       icons.svg
+|   |       SF.svg
+|   |       
+|   \---src
+|       |   App.tsx
+|       |   index.css
+|       |   main.tsx
+|       |   routeTree.gen.ts
+|       |   
+|       +---assets
+|       |       hero.png
+|       |       mapicon.svg
+|       |       MockupSportsfreund.svg
+|       |       react.svg
+|       |       vite.svg
+|       |       
+|       +---components
+|       |   +---header
+|       |   |       HeaderGradient.tsx
+|       |   |       
+|       |   +---Input
+|       |   |       Input.tsx
+|       |   |       
+|       |   +---MapElements
+|       |   |       MapView.tsx
+|       |   |       
+|       |   +---navigation
+|       |   |       NavComponent.tsx
+|       |   |       
+|       |   \---search
+|       |           placeSearch.tsx
+|       |           
+|       \---routes
+|           |   index.tsx
+|           |   _app.tsx
+|           |   __root.tsx
+|           |   
+|           +---auth
+|           |       signin.tsx
+|           |       signup.tsx
+|           |       
+|           \---_app
+|               |   map.tsx
+|               |   
+|               +---create
+|               |       addPlace.tsx
+|               |       
+|               \---profile
+|                       profileSettings.tsx
+|                       
++---mariadb_data
+|   |   .my-healthcheck.cnf
+|   |   aria_log.00000001
+|   |   aria_log_control
+|   |   ddl_recovery.log
+|   |   ibdata1
+|   |   ibtmp1
+|   |   ib_buffer_pool
+|   |   ib_logfile0
+|   |   mariadb_upgrade_info
+|   |   multi-master.info
+|   |   tc.log
+|   |   undo001
+|   |   undo002
+|   |   undo003
+|   |   
+|   +---mysql
+|   |       columns_priv.frm
+|   |       columns_priv.MAD
+|   |       columns_priv.MAI
+|   |       column_stats.frm
+|   |       column_stats.MAD
+|   |       column_stats.MAI
+|   |       db.frm
+|   |       db.MAD
+|   |       db.MAI
+|   |       db.opt
+|   |       event.frm
+|   |       event.MAD
+|   |       event.MAI
+|   |       func.frm
+|   |       func.MAD
+|   |       func.MAI
+|   |       general_log.CSM
+|   |       general_log.CSV
+|   |       general_log.frm
+|   |       global_priv.frm
+|   |       global_priv.MAD
+|   |       global_priv.MAI
+|   |       gtid_slave_pos.frm
+|   |       gtid_slave_pos.ibd
+|   |       help_category.frm
+|   |       help_category.MAD
+|   |       help_category.MAI
+|   |       help_keyword.frm
+|   |       help_keyword.MAD
+|   |       help_keyword.MAI
+|   |       help_relation.frm
+|   |       help_relation.MAD
+|   |       help_relation.MAI
+|   |       help_topic.frm
+|   |       help_topic.MAD
+|   |       help_topic.MAI
+|   |       index_stats.frm
+|   |       index_stats.MAD
+|   |       index_stats.MAI
+|   |       innodb_index_stats.frm
+|   |       innodb_index_stats.ibd
+|   |       innodb_table_stats.frm
+|   |       innodb_table_stats.ibd
+|   |       plugin.frm
+|   |       plugin.MAD
+|   |       plugin.MAI
+|   |       proc.frm
+|   |       proc.MAD
+|   |       proc.MAI
+|   |       procs_priv.frm
+|   |       procs_priv.MAD
+|   |       procs_priv.MAI
+|   |       proxies_priv.frm
+|   |       proxies_priv.MAD
+|   |       proxies_priv.MAI
+|   |       roles_mapping.frm
+|   |       roles_mapping.MAD
+|   |       roles_mapping.MAI
+|   |       servers.frm
+|   |       servers.MAD
+|   |       servers.MAI
+|   |       slow_log.CSM
+|   |       slow_log.CSV
+|   |       slow_log.frm
+|   |       tables_priv.frm
+|   |       tables_priv.MAD
+|   |       tables_priv.MAI
+|   |       table_stats.frm
+|   |       table_stats.MAD
+|   |       table_stats.MAI
+|   |       time_zone.frm
+|   |       time_zone.MAD
+|   |       time_zone.MAI
+|   |       time_zone_leap_second.frm
+|   |       time_zone_leap_second.MAD
+|   |       time_zone_leap_second.MAI
+|   |       time_zone_name.frm
+|   |       time_zone_name.MAD
+|   |       time_zone_name.MAI
+|   |       time_zone_transition.frm
+|   |       time_zone_transition.MAD
+|   |       time_zone_transition.MAI
+|   |       time_zone_transition_type.frm
+|   |       time_zone_transition_type.MAD
+|   |       time_zone_transition_type.MAI
+|   |       transaction_registry.frm
+|   |       transaction_registry.ibd
+|   |       user.frm
+|   |       
+|   +---performance_schema
+|   |       db.opt
+|   |       
+|   +---sportsfreund
+|   |       anwesenheit.frm
+|   |       anwesenheit.ibd
+|   |       db.opt
+|   |       sportplatz.frm
+|   |       sportplatz.ibd
+|   |       user.frm
+|   |       user.ibd
+|   |       usertoken.frm
+|   |       usertoken.ibd
+|   |       
+|   \---sys
+|           db.opt
+|           host_summary.frm
+|           host_summary_by_file_io.frm
+|           host_summary_by_file_io_type.frm
+|           host_summary_by_stages.frm
+|           host_summary_by_statement_latency.frm
+|           host_summary_by_statement_type.frm
+|           innodb_buffer_stats_by_schema.frm
+|           innodb_buffer_stats_by_table.frm
+|           innodb_lock_waits.frm
+|           io_by_thread_by_latency.frm
+|           io_global_by_file_by_bytes.frm
+|           io_global_by_file_by_latency.frm
+|           io_global_by_wait_by_bytes.frm
+|           io_global_by_wait_by_latency.frm
+|           latest_file_io.frm
+|           memory_by_host_by_current_bytes.frm
+|           memory_by_thread_by_current_bytes.frm
+|           memory_by_user_by_current_bytes.frm
+|           memory_global_by_current_bytes.frm
+|           memory_global_total.frm
+|           metrics.frm
+|           privileges_by_table_by_level.frm
+|           processlist.frm
+|           ps_check_lost_instrumentation.frm
+|           schema_auto_increment_columns.frm
+|           schema_index_statistics.frm
+|           schema_object_overview.frm
+|           schema_redundant_indexes.frm
+|           schema_tables_with_full_table_scans.frm
+|           schema_table_lock_waits.frm
+|           schema_table_statistics.frm
+|           schema_table_statistics_with_buffer.frm
+|           schema_unused_indexes.frm
+|           session.frm
+|           session_ssl_status.frm
+|           statements_with_errors_or_warnings.frm
+|           statements_with_full_table_scans.frm
+|           statements_with_runtimes_in_95th_percentile.frm
+|           statements_with_sorting.frm
+|           statements_with_temp_tables.frm
+|           statement_analysis.frm
+|           sys_config.frm
+|           sys_config.MAD
+|           sys_config.MAI
+|           user_summary.frm
+|           user_summary_by_file_io.frm
+|           user_summary_by_file_io_type.frm
+|           user_summary_by_stages.frm
+|           user_summary_by_statement_latency.frm
+|           user_summary_by_statement_type.frm
+|           version.frm
+|           waits_by_host_by_latency.frm
+|           waits_by_user_by_latency.frm
+|           waits_global_by_latency.frm
+|           wait_classes_global_by_avg_latency.frm
+|           wait_classes_global_by_latency.frm
+|           x@0024host_summary.frm
+|           x@0024host_summary_by_file_io.frm
+|           x@0024host_summary_by_file_io_type.frm
+|           x@0024host_summary_by_stages.frm
+|           x@0024host_summary_by_statement_latency.frm
+|           x@0024host_summary_by_statement_type.frm
+|           x@0024innodb_buffer_stats_by_schema.frm
+|           x@0024innodb_buffer_stats_by_table.frm
+|           x@0024innodb_lock_waits.frm
+|           x@0024io_by_thread_by_latency.frm
+|           x@0024io_global_by_file_by_bytes.frm
+|           x@0024io_global_by_file_by_latency.frm
+|           x@0024io_global_by_wait_by_bytes.frm
+|           x@0024io_global_by_wait_by_latency.frm
+|           x@0024latest_file_io.frm
+|           x@0024memory_by_host_by_current_bytes.frm
+|           x@0024memory_by_thread_by_current_bytes.frm
+|           x@0024memory_by_user_by_current_bytes.frm
+|           x@0024memory_global_by_current_bytes.frm
+|           x@0024memory_global_total.frm
+|           x@0024processlist.frm
+|           x@0024ps_digest_95th_percentile_by_avg_us.frm
+|           x@0024ps_digest_avg_latency_distribution.frm
+|           x@0024ps_schema_table_statistics_io.frm
+|           x@0024schema_flattened_keys.frm
+|           x@0024schema_index_statistics.frm
+|           x@0024schema_tables_with_full_table_scans.frm
+|           x@0024schema_table_lock_waits.frm
+|           x@0024schema_table_statistics.frm
+|           x@0024schema_table_statistics_with_buffer.frm
+|           x@0024session.frm
+|           x@0024statements_with_errors_or_warnings.frm
+|           x@0024statements_with_full_table_scans.frm
+|           x@0024statements_with_runtimes_in_95th_percentile.frm
+|           x@0024statements_with_sorting.frm
+|           x@0024statements_with_temp_tables.frm
+|           x@0024statement_analysis.frm
+|           x@0024user_summary.frm
+|           x@0024user_summary_by_file_io.frm
+|           x@0024user_summary_by_file_io_type.frm
+|           x@0024user_summary_by_stages.frm
+|           x@0024user_summary_by_statement_latency.frm
+|           x@0024user_summary_by_statement_type.frm
+|           x@0024waits_by_host_by_latency.frm
+|           x@0024waits_by_user_by_latency.frm
+|           x@0024waits_global_by_latency.frm
+|           x@0024wait_classes_global_by_avg_latency.frm
+|           x@0024wait_classes_global_by_latency.frm
+|           
++---Sportsfreund_API_Design
+|   \---Sportsfreund
+|       |   opencollection.yml
+|       |   
+|       +---Anwesenheiten
+|       |       anwesenheiten-abfragen.yml
+|       |       anwesenheiten-austragen.yml
+|       |       anwesenheiten-eintragen.yml
+|       |       folder.yml
+|       |       
+|       +---Sportplaetze
+|       |       folder.yml
+|       |       sportplaetze-abfragen.yml
+|       |       sportplaetze-registrieren.yml
+|       |       sportplaetze-suche.yml
+|       |       
+|       \---Users
+|               folder.yml
+|               login.yml
+|               logout.yml
+|               passwort-aendern.yml
+|               user-erstellen.yml
+|               user-loeschen.yml
+|               
+\---src
+    \---vendor
