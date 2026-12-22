@@ -135,23 +135,123 @@ export default function Calendar({ onDateSelect }: CalendarProps) {
   );
 }
 
-function RouteComponent() {
-  const [date, setDate] = useState<Date | null>(new Date());
-  //const [time, setTime] = useState("12:30");
+
+interface TimePickerProps {
+  time: string;
+  onTimeChange: (time: string) => void;
+}
+
+function TimePicker({ time, onTimeChange }: TimePickerProps) {
+  const [hours, minutes] = time.split(":");
+
+  const updateTime = (type: "hours" | "minutes", value: string) => {
+    const number = Number(value);
+
+    if (value === "" || !Number.isInteger(number)) return;
+
+    if (type === "hours") {
+      const newHours = Math.max(0, Math.min(23, number));
+      onTimeChange(
+        `${String(newHours).padStart(2, "0")}:${minutes}`
+      );
+    } else {
+      const newMinutes = Math.max(0, Math.min(59, number));
+      onTimeChange(
+        `${hours}:${String(newMinutes).padStart(2, "0")}`
+      );
+    }
+  };
 
   return (
-  <div>
-    <HeaderGradient title='Anwesenheit eintragen'/>
-    <div>
-      <h2>Kalender</h2>
-      <Calendar onDateSelect={(selectedDate) => {setDate(selectedDate);}}/>
-    </div>
-    <div>
-      <h2>Uhrzeit</h2>
-      
-    </div>
+    <div className="w-full rounded-md bg-torquise-400 p-1 text-white">
 
-    {data && (<p>Ausgewähltes Datum:{date.toLocaleDateString("de-DE")}</p>)}
-  </div>
+      <div className="flex items-center justify-between gap-2">
+
+        {/* Stunden */}
+        <input
+          type="number"
+          min="0"
+          max="23"
+          value={hours}
+          onChange={(e) => updateTime("hours", e.target.value)}
+          className="
+            h-28 w-1/2 rounded-lg
+            bg-torquise-400 text-center
+            text-5xl font-bold text-white
+            outline-none
+            focus:ring-2 focus:ring-white
+            appearance-none
+          "
+        />
+
+        <span className="text-4xl font-bold text-white/60">
+          :
+        </span>
+
+        {/* Minuten */}
+        <input
+          type="number"
+          min="0"
+          max="59"
+          value={minutes}
+          onChange={(e) => updateTime("minutes", e.target.value)}
+          className="
+            h-28 w-1/2 rounded-lg
+            bg-torquise-400 text-center
+            text-5xl font-bold text-white
+            outline-none
+            focus:ring-2 focus:ring-white
+            appearance-none
+          "
+        />
+
+      </div>
+    </div>
+  );
+}
+
+function RouteComponent() {
+  const [date, setDate] = useState<Date | null>(new Date());
+  const [time, setTime] = useState("12:30");
+
+  return (
+    <div>
+      <HeaderGradient title="Anwesenheit eintragen" />
+
+      {/* Kalender */}
+      <div className="p-4">
+        <h2 className="mb-2 font-bold">Kalender</h2>
+
+        <Calendar
+          onDateSelect={(selectedDate) => {
+            setDate(selectedDate);
+          }}
+        />
+      </div>
+
+      {/* Uhrzeit */}
+      <div className="p-4">
+        <h2 className="mb-2 font-bold">Uhrzeit</h2>
+
+        <TimePicker
+          time={time}
+          onTimeChange={setTime}
+        />
+      </div>
+
+      {/* Auswahl anzeigen */}
+      <div className="p-4">
+        {date && (
+          <p>
+            Ausgewähltes Datum:{" "}
+            {date.toLocaleDateString("de-DE")}
+          </p>
+        )}
+
+        <p>
+          Ausgewählte Uhrzeit: {time} Uhr
+        </p>
+      </div>
+    </div>
   );
 }
