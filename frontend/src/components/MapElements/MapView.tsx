@@ -51,12 +51,6 @@ export default function MapView() {
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
-      <PlacePopUp
-        ortsname="Gotteshaus"
-        anwesenheiten={1050}
-        latitude={48.1904}
-        longtitude={16.398}
-      />
     </MapContainer>
   );
 }
