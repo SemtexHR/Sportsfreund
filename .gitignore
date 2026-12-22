@@ -1,2 +1,2 @@
-backend/vendor
-mariadb_data
+./backend/vendor
+./mariadb_data
