@@ -72,6 +72,8 @@ interface WaveMarqueeProps {
   bottomtext: string;
   durationtop: number;
   durationbottom: number;
+  counttop: number;
+  countbottom: number;
 }
 
 export default function WaveMarquee({
@@ -79,6 +81,8 @@ export default function WaveMarquee({
   bottomtext,
   durationtop,
   durationbottom,
+  counttop,
+  countbottom,
 }: WaveMarqueeProps) {
 
     const [viewportWidth, setViewportWidth] = useState(0);
@@ -109,8 +113,8 @@ export default function WaveMarquee({
           </filter>
         </defs>
 
-        <WaveRow word={toptext} repeat={800} reverse duration={durationtop} />
-        <WaveRow word={bottomtext} repeat={600} duration={durationbottom} reverse y={ys} />
+        <WaveRow word={toptext} repeat={counttop} reverse duration={durationtop} />
+        <WaveRow word={bottomtext} repeat={countbottom} duration={durationbottom} reverse y={ys} />
       </svg>
     </section>
   );

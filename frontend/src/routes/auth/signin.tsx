@@ -19,6 +19,8 @@ function RouteComponent() {
         bottomtext={"SPORTSFREUND"}
         durationtop={2}
         durationbottom={4}
+        counttop={500}
+        countbottom={500}
       />
 
       <form
