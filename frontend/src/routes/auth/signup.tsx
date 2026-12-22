@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import {useState} from "react";
+import { useState } from "react";
 
 export const Route = createFileRoute("/auth/signup")({
   component: RouteComponent,
@@ -20,18 +20,18 @@ const navigate = useNavigate();
 
 async function handleSignUp(payload: SignUpProps) {
   let signedUp;
-  try{
-    signedUp = await signUpRequest(payload); 
+  try {
+    signedUp = await signUpRequest(payload);
   } catch (err) {
     return err instanceof Error ? err.message : "SignUp fehlgeschlagen";
   }
-  if(signedUp){
-    navigate({to: "/auth/signin"});
+  if (signedUp) {
+    navigate({ to: "/auth/signin" });
   }
 }
 
-async function signUpRequest(payload : SignUpProps): Promise<boolean>{
-  const apiUrl:string = "";
+async function signUpRequest(payload: SignUpProps): Promise<boolean> {
+  const apiUrl: string = "http://php-apache:8080/api/user";
 
   const response = await fetch(apiUrl, {
     method: "POST",
