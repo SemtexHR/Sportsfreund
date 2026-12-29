@@ -5,20 +5,8 @@ export const Route = createFileRoute("/_app/create/addPlace")({
   component: RouteComponent,
 });
 
-function RouteComponent() {
-  return (
-    <div>
-      <HeaderGradient title="Sportplatz hinzufügen" />
-    </div>
-  );
-}
-
-import { createFileRoute } from "@tanstack/react-router";
-import HeaderGradient from "../../../components/header/HeaderGradient";
-
-export const Route = createFileRoute("/_app/create/addPlace")({
-  component: RouteComponent,
-});
+// checkToken() prüft, ob ein Token gespeichert ist, leitet an "/auth/signin" weiter, wenn nicht
+// handleAddPlace(payload) fügt einen neuen Sportplatz hinzu, verwendet die Daten aus AddPlaceProps
 
 function RouteComponent() {
   return (
@@ -45,6 +33,14 @@ interface AddPlaceResponse {
 }
 
 const navigate = useNavigate();
+
+function checkToken(){
+  const token = localStorage.getItem("auth_token");
+  if(!token){
+    localStorage.removeItem("auth_token");
+    navigate({to: "/auth/signin"});
+  }
+}
 
 async function handleAddPlace(payload: AddPlaceProps) {
   try {
@@ -78,6 +74,10 @@ async function addPlaceRequest(payload: AddPlaceProps) {
   }
 
   if (!response.ok) {
+    if(response.status === 401) {
+      localStorage.removeItem("auth_token");
+      navigate({to: "/auth/signin"});
+    }
     let message = `Hinzufügen fehlgeschlagen (HTTP ${response.status})`;
     try {
       if (body?.error) message = body.error;
