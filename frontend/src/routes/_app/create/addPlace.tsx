@@ -46,13 +46,13 @@ async function handleAddPlace(payload: AddPlaceProps) {
   try {
     await addPlaceRequest(payload);
   } catch (err) {
-    return "Hinzufügen fehlgeschlagen";
+    throw new Error (err instanceof Error ? err.message : "Der Sportplatz konnte nicht hinzugefügt werden");
   }
   navigate({ to: "/map" });
 }
 
 async function addPlaceRequest(payload: AddPlaceProps) {
-  const apiUrl: string = "http://php-apache:8080/api/sportplaetze";
+  const apiUrl: string = "http://localhost:8080/api/sportplaetze";
   const token = localStorage.getItem("auth_token");
 
   const response = await fetch(apiUrl, {
@@ -65,24 +65,15 @@ async function addPlaceRequest(payload: AddPlaceProps) {
     body: JSON.stringify(payload),
   });
 
-  let body: AddPlaceResponse | null = null;
-  try {
-    body = (await response.json()) as AddPlaceResponse;
-  } catch {
-    // Kein gültiges JSON im Body
-  }
+  const body = (await response.json()) as AddPlaceResponse;
 
-  if (!response.ok) {
+  if (!response.ok || !body.success) {
     if(response.status === 401) {
       localStorage.removeItem("auth_token");
       navigate({to: "/auth/signin"});
+      throw new Error("Sitzung abgelaufen. Bitte erneut einloggen.");
+    } else {
+      throw new Error(body.error ?? `HTTP-Fehler: ${response.status}`);
     }
-    let message = `Hinzufügen fehlgeschlagen (HTTP ${response.status})`;
-    try {
-      if (body?.error) message = body.error;
-    } catch {
-      // Kein JSON im Fehler-Body
-    }
-    throw new Error(message);
   }
 }

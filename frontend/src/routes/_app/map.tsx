@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import HeaderGradient from "../../components/header/HeaderGradient";
 import MapView from "../../components/MapElements/MapView";
 import PlaceSearch from "../../components/search/placeSearch.tsx";
@@ -101,7 +101,7 @@ async function handleFindPlaces(payload: FindPlacesProps): Promise<PlaceMarker[]
 async function FindPlacesRequest(payload: FindPlacesProps): Promise<FindPlacesResponse>{
   const token = localStorage.getItem("auth_token");
 
-  const url = new URL("http://php-apache:8080/api/sportplaetze");
+  const url = new URL("http://localhost:8080/api/sportplaetze");
   url.searchParams.set("breitengrad", String(payload.breitengrad));
   url.searchParams.set("laengengrad", String(payload.laengengrad));
   url.searchParams.set("umkreis", String(payload.umkreis));
@@ -120,6 +120,7 @@ async function FindPlacesRequest(payload: FindPlacesProps): Promise<FindPlacesRe
     if(response.status === 401) {
       localStorage.removeItem("auth_token");
       navigate({to: "/auth/signin"});
+      throw new Error("Sitzung abgelaufen. Bitte erneut einloggen.");
     } else {
       throw new Error(body.error ?? `HTTP-Fehler: ${response.status}`);
     }
@@ -164,7 +165,7 @@ async function handleSearchPlaces(payload: SearchPlacesProps): Promise<PlaceInfo
 async function SearchPlacesRequest(payload: SearchPlacesProps): Promise<SearchPlacesResponse>{
   const token = localStorage.getItem("auth_token");
 
-  const url = new URL("http://php-apache:8080/api/sportplaetze/search");
+  const url = new URL("http://localhost:8080/api/sportplaetze/search");
   url.searchParams.set("name", String(payload.name));
   if(payload.breitengrad !== undefined) url.searchParams.set("breitengrad", String(payload.breitengrad));
   if(payload.laengengrad !== undefined) url.searchParams.set("laengengrad", String(payload.laengengrad));
@@ -184,6 +185,7 @@ async function SearchPlacesRequest(payload: SearchPlacesProps): Promise<SearchPl
     if(response.status === 401) {
       localStorage.removeItem("auth_token");
       navigate({to: "/auth/signin"});
+      throw new Error("Sitzung abgelaufen. Bitte erneut einloggen.");
     } else {
       throw new Error(body.error ?? `HTTP-Fehler: ${response.status}`);
     }

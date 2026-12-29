@@ -5,6 +5,17 @@ export const Route = createFileRoute("/auth/signin")({
   component: RouteComponent,
 });
 
+function RouteComponent() {
+  const [username, setUserName] = useState<string>("");
+  const [password, setPassword] = useState<string>("");
+
+  return (
+    <div className="bg-linear-to-b from-torquise-400 from-0% to-40% to-white  w-full h-full">
+      <h1>Login </h1>
+    </div>
+  );
+}
+
 interface LoginProps {
   username: string;
   password: string;
@@ -26,7 +37,7 @@ async function handleLogin(payload: LoginProps) {
   try {
     token = await loginRequest(payload);
   } catch (err) {
-    return err instanceof Error ? err.message : "Login fehlgeschlagen";
+    throw new Error(err instanceof Error ? err.message : "Login fehlgeschlagen");
   }
 
   localStorage.setItem("auth_token", token);
@@ -34,7 +45,7 @@ async function handleLogin(payload: LoginProps) {
 }
 
 async function loginRequest(payload: LoginProps): Promise<string> {
-  const apiUrl: string = "http://php-apache:8080/api/user/login";
+  const apiUrl: string = "http://localhost:8080/api/user/login";
 
   const response = await fetch(apiUrl, {
     method: "POST",
@@ -45,35 +56,12 @@ async function loginRequest(payload: LoginProps): Promise<string> {
     body: JSON.stringify(payload),
   });
 
-  let body: LoginApiResponse | null = null;
-  try {
-    body = (await response.json()) as LoginApiResponse;
-  } catch {
-    // Kein gültiges JSON im Body
-  }
-
+  const body = (await response.json()) as LoginApiResponse;
   const token = body?.data?.token;
 
-  if (!response.ok || !token) {
-    let message = `Login fehlgeschlagen (HTTP ${response.status})`;
-    try {
-      if (body?.error) message = body.error;
-    } catch {
-      // Kein JSON im Fehler-Body
-    }
-    throw new Error(message);
+  if (!response.ok || !token || !body.success) {
+    throw new Error(body.error ?? `HTTP-Fehler: ${response.status}`);
   }
 
   return token;
-}
-
-function RouteComponent() {
-  const [username, setUserName] = useState<string>("");
-  const [password, setPassword] = useState<string>("");
-
-  return (
-    <div className="bg-linear-to-b from-torquise-400 from-0% to-40% to-white  w-full h-full">
-      <h1>Login </h1>
-    </div>
-  );
 }

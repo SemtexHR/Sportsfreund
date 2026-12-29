@@ -34,14 +34,14 @@ async function handleLogout() {
   try {
     await logoutRequest();
   } catch (err) {
-    return err instanceof Error ? err.message : "Logout fehlgeschlagen";
+    throw new Error(err instanceof Error ? err.message : "Logout fehlgeschlagen");
   }
 
   navigate({ to: "/auth/signin" });
 }
 
 async function logoutRequest(){
-  const apiUrl: string = "http://php-apache:8080/api/user/logout";
+  const apiUrl: string = "http://localhost:8080/api/user/logout";
   const token = localStorage.getItem("auth_token");
 
   const response = await fetch(apiUrl, {
@@ -52,25 +52,16 @@ async function logoutRequest(){
     },
   });
 
-  let body: LogoutResponse | null = null;
-  try {
-    body = (await response.json()) as LogoutResponse;
-  } catch {
-    // Kein gültiges JSON im Body
-  }
+  const body = (await response.json()) as LogoutResponse;
 
-  if (!response.ok) {
+  if (!response.ok || !body.success) {
     if(response.status === 401) {
       localStorage.removeItem("auth_token");
       navigate({to: "/auth/signin"});
+      throw new Error("Sitzung abgelaufen. Bitte erneut einloggen.");
+    } else {
+      throw new Error(body.error ?? `HTTP-Fehler: ${response.status}`);
     }
-    let message = `Logout fehlgeschlagen (HTTP ${response.status})`;
-    try {
-      if (body?.error) message = body.error;
-    } catch {
-      // Kein JSON im Fehler-Body
-    }
-    throw new Error(message);
   }
 
   localStorage.removeItem("auth_token");
@@ -92,12 +83,12 @@ async function handleChangePassword(payload: ChangePasswordProps) {
   try {
     await changePasswordRequest(payload);
   } catch (err) {
-    return err instanceof Error ? err.message : "Passwort-Änderung fehlgeschlagen";
+    throw new Error(err instanceof Error ? err.message : "Passwort-Änderung fehlgeschlagen");
   }
 }
 
 async function changePasswordRequest(payload: ChangePasswordProps){
-  const apiUrl: string = "http://php-apache:8080/api/user/changepw";
+  const apiUrl: string = "http://localhost:8080/api/user/changepw";
   const token = localStorage.getItem("auth_token");
 
   const response = await fetch(apiUrl, {
@@ -110,25 +101,16 @@ async function changePasswordRequest(payload: ChangePasswordProps){
     body: JSON.stringify(payload),
   });
 
-  let body: ChangePasswordResponse | null = null;
-  try {
-    body = (await response.json()) as ChangePasswordResponse;
-  } catch {
-    // Kein gültiges JSON im Body
-  }
+  const body = (await response.json()) as ChangePasswordResponse;
 
-  if (!response.ok) {
+  if (!response.ok || !body.success) {
     if(response.status === 401) {
       localStorage.removeItem("auth_token");
       navigate({to: "/auth/signin"});
+      throw new Error("Sitzung abgelaufen. Bitte erneut einloggen.");
+    } else {
+      throw new Error(body.error ?? `HTTP-Fehler: ${response.status}`);
     }
-    let message = `Passwort-Änderung fehlgeschlagen (HTTP ${response.status})`;
-    try {
-      if (body?.error) message = body.error;
-    } catch {
-      // Kein JSON im Fehler-Body
-    }
-    throw new Error(message);
   }
 }
 
@@ -143,14 +125,14 @@ async function handleDeleteUser() {
   try {
     await deleteUserRequest();
   } catch (err) {
-    return err instanceof Error ? err.message : "Löschen fehlgeschlagen";
+    throw new Error(err instanceof Error ? err.message : "Löschen fehlgeschlagen");
   }
 
   navigate({ to: "/auth/signin" });
 }
 
 async function deleteUserRequest(){
-  const apiUrl: string = "http://php-apache:8080/api/user";
+  const apiUrl: string = "http://localhost:8080/api/user";
   const token = localStorage.getItem("auth_token");
 
   const response = await fetch(apiUrl, {
@@ -161,25 +143,16 @@ async function deleteUserRequest(){
     },
   });
 
-  let body: DeleteUserResponse | null = null;
-  try {
-    body = (await response.json()) as DeleteUserResponse;
-  } catch {
-    // Kein gültiges JSON im Body
-  }
-
-  if (!response.ok) {
+  let body = (await response.json()) as DeleteUserResponse;
+  
+  if (!response.ok || !body.success) {
     if(response.status === 401) {
       localStorage.removeItem("auth_token");
       navigate({to: "/auth/signin"});
+      throw new Error("Sitzung abgelaufen. Bitte erneut einloggen.");
+    } else {
+      throw new Error(body.error ?? `HTTP-Fehler: ${response.status}`);
     }
-    let message = `Löschen fehlgeschlagen (HTTP ${response.status})`;
-    try {
-      if (body?.error) message = body.error;
-    } catch {
-      // Kein JSON im Fehler-Body
-    }
-    throw new Error(message);
   }
 
   localStorage.removeItem("auth_token");

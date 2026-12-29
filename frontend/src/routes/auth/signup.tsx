@@ -5,6 +5,10 @@ export const Route = createFileRoute("/auth/signup")({
   component: RouteComponent,
 });
 
+function RouteComponent() {
+  return <div>Hello "/auth/signup"!</div>;
+}
+
 interface SignUpProps {
   username: string;
   password: string;
@@ -23,15 +27,16 @@ async function handleSignUp(payload: SignUpProps) {
   try {
     signedUp = await signUpRequest(payload);
   } catch (err) {
-    return err instanceof Error ? err.message : "SignUp fehlgeschlagen";
+    throw new Error(err instanceof Error ? err.message : "SignUp fehlgeschlagen");
   }
+
   if (signedUp) {
     navigate({ to: "/auth/signin" });
   }
 }
 
 async function signUpRequest(payload: SignUpProps): Promise<boolean> {
-  const apiUrl: string = "http://php-apache:8080/api/user";
+  const apiUrl: string = "http://localhost:8080/api/user";
 
   const response = await fetch(apiUrl, {
     method: "POST",
@@ -42,26 +47,11 @@ async function signUpRequest(payload: SignUpProps): Promise<boolean> {
     body: JSON.stringify(payload),
   });
 
-  let body: SignUpApiResponse | null = null;
-  try {
-    body = (await response.json()) as SignUpApiResponse;
-  } catch {
-    // Kein gültiges JSON im Body
-  }
+  const body = (await response.json()) as SignUpApiResponse;
 
-  if (!response.ok) {
-    let message = `SignUp fehlgeschlagen (HTTP ${response.status})`;
-    try {
-      if (body?.error) message = body.error;
-    } catch {
-      // Kein JSON im Fehler-Body
-    }
-    throw new Error(message);
+  if (!response.ok || !body.success) {
+    throw new Error(body.error ?? `HTTP-Fehler: ${response.status}`);
   }
 
   return true;
-}
-
-function RouteComponent() {
-  return <div>Hello "/auth/signup"!</div>;
 }
