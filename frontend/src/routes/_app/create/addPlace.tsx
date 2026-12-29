@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import HeaderGradient from "../../../components/header/HeaderGradient";
 
 export const Route = createFileRoute("/_app/create/addPlace")({
@@ -53,7 +53,6 @@ async function handleAddPlace(payload: AddPlaceProps) {
 
 async function addPlaceRequest(payload: AddPlaceProps) {
   const apiUrl: string = "http://php-apache:8080/api/sportplaetze";
-
   const token = localStorage.getItem("auth_token");
 
   const response = await fetch(apiUrl, {
