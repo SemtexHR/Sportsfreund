@@ -9,6 +9,8 @@ export const Route = createFileRoute("/_app/map")({
 });
 
 function Map() {
+  const navigate = useNavigate();
+  checkToken(navigate);
   const [searchOpen, setSearchOpen] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
 
@@ -33,7 +35,6 @@ function Map() {
           <SearchIcon />
         </button>
       </div>
-      s
       <div className="absolute inset-0">
         <MapView />
       </div>
@@ -89,9 +90,9 @@ function SearchIcon() {
 
 // Every API call checks, if your token is still valid and logs you out, if it is not.
 
-const navigate = useNavigate();
 
-function checkToken(){
+
+function checkToken(navigate: ReturnType<typeof useNavigate>) {
   const token = localStorage.getItem("auth_token");
   if(!token){
     localStorage.removeItem("auth_token");
@@ -120,19 +121,25 @@ interface FindPlacesProps{
   umkreis: number;
 }
 
-async function handleFindPlaces(payload: FindPlacesProps): Promise<PlaceMarker[]>{
+async function handleFindPlaces(
+  payload: FindPlacesProps,
+  navigate: ReturnType<typeof useNavigate>,
+): Promise<PlaceMarker[]> {
   try {
-    const result = await FindPlacesRequest(payload);
+    const result = await FindPlacesRequest(payload, navigate);
     return result.data ?? [];
   } catch (err) {
     throw new Error (err instanceof Error ? err.message : "Es konnten keine Sportplätze geladen werden");
   }
 }
 
-async function FindPlacesRequest(payload: FindPlacesProps): Promise<FindPlacesResponse>{
+async function FindPlacesRequest(
+  payload: FindPlacesProps,
+  navigate: ReturnType<typeof useNavigate>,
+): Promise<FindPlacesResponse> {
   const token = localStorage.getItem("auth_token");
 
-  const url = new URL("http://localhost:8080/api/sportplaetze");
+  const url = new URL("/api/sportplaetze", window.location.origin);
   url.searchParams.set("breitengrad", String(payload.breitengrad));
   url.searchParams.set("laengengrad", String(payload.laengengrad));
   url.searchParams.set("umkreis", String(payload.umkreis));
@@ -184,19 +191,25 @@ interface SearchPlacesProps{
   zeit?: number;
 }
 
-async function handleSearchPlaces(payload: SearchPlacesProps): Promise<PlaceInfo[]>{
+async function handleSearchPlaces(
+  payload: SearchPlacesProps,
+  navigate: ReturnType<typeof useNavigate>,
+): Promise<PlaceInfo[]> {
   try {
-    const result = await SearchPlacesRequest(payload);
+    const result = await SearchPlacesRequest(payload, navigate);
     return result.data ?? [];
   } catch (err) {
     throw new Error (err instanceof Error ? err.message : "Es konnten keine Sportplätze geladen werden");
   }
 }
 
-async function SearchPlacesRequest(payload: SearchPlacesProps): Promise<SearchPlacesResponse>{
+async function SearchPlacesRequest(
+  payload: SearchPlacesProps,
+  navigate: ReturnType<typeof useNavigate>,
+): Promise<SearchPlacesResponse> {
   const token = localStorage.getItem("auth_token");
 
-  const url = new URL("http://localhost:8080/api/sportplaetze/suche");
+  const url = new URL("/api/sportplaetze/suche", window.location.origin);
   url.searchParams.set("name", String(payload.name));
   if(payload.breitengrad !== undefined) url.searchParams.set("breitengrad", String(payload.breitengrad));
   if(payload.laengengrad !== undefined) url.searchParams.set("laengengrad", String(payload.laengengrad));

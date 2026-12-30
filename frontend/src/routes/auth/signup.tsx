@@ -8,6 +8,7 @@ export const Route = createFileRoute("/auth/signup")({
 });
 
 function RouteComponent() {
+  const navigate = useNavigate();
   const [username, setUsername] = useState<string>("");
   const [password, setPassword] = useState<string>("");
 
@@ -23,7 +24,12 @@ function RouteComponent() {
       />
 
       <form
-        onSubmit={(e) => e.preventDefault()}
+        onSubmit={(e) => {
+          e.preventDefault();
+          void handleSignUp({ username, password }, navigate).catch((err) => {
+            console.error("Registrierung fehlgeschlagen", err);
+          });
+        }}
         className="flex flex-col w-full items-center gap-y-5 pt-[clamp(18rem,44vh,24rem)] md:w-2/3 lg:w-2/4 lg:pt-96 md:mx-auto"
       >
         <InputComponent name="Benutzername" placeholder="Benutzernamen eingeben" inp={username} inpSetter={setUsername} />
@@ -75,10 +81,15 @@ interface SignUpApiResponse {
   error?: string;
 }
 
-const navigate = useNavigate();
 
-async function handleSignUp(payload: SignUpProps) {
+
+async function handleSignUp(
+  payload: SignUpProps,
+  navigate: ReturnType<typeof useNavigate>,
+) {
   let signedUp;
+
+  console.log("SignUp request", payload);
   try {
     signedUp = await signUpRequest(payload);
   } catch (err) {
@@ -86,12 +97,12 @@ async function handleSignUp(payload: SignUpProps) {
   }
 
   if (signedUp) {
-    navigate({ to: "/auth/signin" });
+    navigate({ to: "/map" });
   }
 }
 
 async function signUpRequest(payload: SignUpProps): Promise<boolean> {
-  const apiUrl: string = "http://localhost:8080/api/user";
+  const apiUrl = "/api/user";
 
   const response = await fetch(apiUrl, {
     method: "POST",

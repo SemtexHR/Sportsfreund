@@ -9,8 +9,13 @@ export const Route = createFileRoute("/auth/signin")({
 });
 
 function RouteComponent() {
+  const navigate = useNavigate();
   const [username, setUserName] = useState<string>("");
   const [password, setPassword] = useState<string>("");
+
+  if(localStorage.getItem("auth_token") !== null) {
+    navigate({ to: "/map" });
+  }
 
   return (
     <div className="relative min-h-dvh w-full overflow-hidden bg-linear-to-b from-torquise-400 from-0% to-40% to-white">
@@ -24,7 +29,12 @@ function RouteComponent() {
       />
 
       <form
-        onSubmit={(e) => e.preventDefault()}
+        onSubmit={(e) => {
+          e.preventDefault();
+          void handleLogin({ username, password }, navigate).catch((err) => {
+            console.error("Login fehlgeschlagen", err);
+          });
+        }}
         className="flex flex-col w-full items-center gap-y-5 pt-[clamp(18rem,44vh,24rem)] md:w-2/3 lg:w-2/4 lg:pt-96 md:mx-auto"
       >
         <InputComponent name="Benutzername" placeholder="Benutzernamen eingeben" inp={username} inpSetter={setUserName} />
@@ -72,9 +82,12 @@ interface LoginApiResponse {
   };
 }
 
-const navigate = useNavigate();
 
-async function handleLogin(payload: LoginProps) {
+
+async function handleLogin(
+  payload: LoginProps,
+  navigate: ReturnType<typeof useNavigate>,
+) {
   let token;
   try {
     token = await loginRequest(payload);
@@ -87,7 +100,7 @@ async function handleLogin(payload: LoginProps) {
 }
 
 async function loginRequest(payload: LoginProps): Promise<string> {
-  const apiUrl: string = "http://localhost:8080/api/user/login";
+  const apiUrl = "/api/user/login";
 
   const response = await fetch(apiUrl, {
     method: "POST",

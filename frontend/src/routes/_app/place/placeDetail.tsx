@@ -49,9 +49,10 @@ function RouteComponent() {
 
 // Every API call checks, if your token is still valid and logs you out, if it is not.
 
-const navigate = useNavigate();
 
-function checkToken(){
+
+function checkToken() {
+  const navigate = useNavigate();
 	const token = localStorage.getItem("auth_token");
 	if(!token){
 		localStorage.removeItem("auth_token");
@@ -88,8 +89,9 @@ async function handleGetAttendance(payload: GetAttendanceProps): Promise<Attenda
 
 async function getAttendanceRequest(payload: GetAttendanceProps): Promise<GetAttendanceResponse>{
   const token = localStorage.getItem("auth_token");
+  const navigate = useNavigate();
 
-  const url = new URL("http://localhost:8080/api/anwesenheit");
+  const url = new URL("/api/anwesenheit", window.location.origin);
   url.searchParams.set("id", String(payload.id));
   if(payload.zeit !== undefined) url.searchParams.set("zeit", String(payload.zeit));
 
@@ -138,8 +140,9 @@ async function handleAddAttendance(payload: AddAttendanceProps) {
 }
 
 async function addAttendanceRequest(payload: AddAttendanceProps) {
-  const apiUrl: string = "http://localhost:8080/api/anwesenheit";
+  const apiUrl = "/api/anwesenheit";
   const token = localStorage.getItem("auth_token");
+  const navigate = useNavigate();
 
   const response = await fetch(apiUrl, {
     method: "POST",
@@ -186,8 +189,9 @@ async function handleDeleteAttendance(payload: DeleteAttendanceProps) {
 }
 
 async function deleteAttendanceRequest(payload: DeleteAttendanceProps){
-  const apiUrl: string = "http://localhost:8080/api/anwesenheit";
+  const apiUrl = "/api/anwesenheit";
   const token = localStorage.getItem("auth_token");
+  const navigate = useNavigate();
 
   const response = await fetch(apiUrl, {
     method: "DELETE",
@@ -200,7 +204,7 @@ async function deleteAttendanceRequest(payload: DeleteAttendanceProps){
   });
 
   let body = (await response.json()) as DeleteAttendanceResponse;
-  
+
   if (!response.ok || !body.success) {
     if(response.status === 401) {
       localStorage.removeItem("auth_token");

@@ -20,7 +20,7 @@ function RouteComponent() {
 
 
 // SPORTPLÄTZE-REGISTRIEREN: (POST)
-// To add a new place call handleAddPlace with AddPlaceProps as payload 
+// To add a new place call handleAddPlace with AddPlaceProps as payload
 //
 // AddPlaceProps needs:
 //    name (string)
@@ -33,9 +33,10 @@ function RouteComponent() {
 
 // Every API call checks, if your token is still valid and logs you out, if it is not.
 
-const navigate = useNavigate();
 
-function checkToken(){
+
+function checkToken() {
+  const navigate = useNavigate();
   const token = localStorage.getItem("auth_token");
   if(!token){
     localStorage.removeItem("auth_token");
@@ -60,6 +61,7 @@ interface AddPlaceResponse {
 }
 
 async function handleAddPlace(payload: AddPlaceProps) {
+  const navigate = useNavigate();
   try {
     await addPlaceRequest(payload);
   } catch (err) {
@@ -69,8 +71,9 @@ async function handleAddPlace(payload: AddPlaceProps) {
 }
 
 async function addPlaceRequest(payload: AddPlaceProps) {
-  const apiUrl: string = "http://localhost:8080/api/sportplaetze";
+  const apiUrl = "/api/sportplaetze";
   const token = localStorage.getItem("auth_token");
+  const navigate = useNavigate();
 
   const response = await fetch(apiUrl, {
     method: "POST",

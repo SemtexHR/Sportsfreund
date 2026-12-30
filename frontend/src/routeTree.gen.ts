@@ -15,6 +15,7 @@ import { Route as AppMapRouteImport } from './routes/_app/map'
 import { Route as AuthSigninRouteImport } from './routes/auth/signin'
 import { Route as AuthSignupRouteImport } from './routes/auth/signup'
 import { Route as AppCreateAddPlaceRouteImport } from './routes/_app/create/addPlace'
+import { Route as AppPlacePlaceDetailRouteImport } from './routes/_app/place/placeDetail'
 import { Route as AppProfileProfileSettingsRouteImport } from './routes/_app/profile/profileSettings'
 
 const IndexRoute = IndexRouteImport.update({
@@ -46,6 +47,11 @@ const AppCreateAddPlaceRoute = AppCreateAddPlaceRouteImport.update({
   path: '/create/addPlace',
   getParentRoute: () => AppRoute,
 } as any)
+const AppPlacePlaceDetailRoute = AppPlacePlaceDetailRouteImport.update({
+  id: '/place/placeDetail',
+  path: '/place/placeDetail',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppProfileProfileSettingsRoute =
   AppProfileProfileSettingsRouteImport.update({
     id: '/profile/profileSettings',
@@ -59,6 +65,7 @@ export interface FileRoutesByFullPath {
   '/auth/signin': typeof AuthSigninRoute
   '/auth/signup': typeof AuthSignupRoute
   '/create/addPlace': typeof AppCreateAddPlaceRoute
+  '/place/placeDetail': typeof AppPlacePlaceDetailRoute
   '/profile/profileSettings': typeof AppProfileProfileSettingsRoute
 }
 export interface FileRoutesByTo {
@@ -67,6 +74,7 @@ export interface FileRoutesByTo {
   '/auth/signin': typeof AuthSigninRoute
   '/auth/signup': typeof AuthSignupRoute
   '/create/addPlace': typeof AppCreateAddPlaceRoute
+  '/place/placeDetail': typeof AppPlacePlaceDetailRoute
   '/profile/profileSettings': typeof AppProfileProfileSettingsRoute
 }
 export interface FileRoutesById {
@@ -77,6 +85,7 @@ export interface FileRoutesById {
   '/auth/signin': typeof AuthSigninRoute
   '/auth/signup': typeof AuthSignupRoute
   '/_app/create/addPlace': typeof AppCreateAddPlaceRoute
+  '/_app/place/placeDetail': typeof AppPlacePlaceDetailRoute
   '/_app/profile/profileSettings': typeof AppProfileProfileSettingsRoute
 }
 export interface FileRouteTypes {
@@ -87,6 +96,7 @@ export interface FileRouteTypes {
     | '/auth/signin'
     | '/auth/signup'
     | '/create/addPlace'
+    | '/place/placeDetail'
     | '/profile/profileSettings'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -95,6 +105,7 @@ export interface FileRouteTypes {
     | '/auth/signin'
     | '/auth/signup'
     | '/create/addPlace'
+    | '/place/placeDetail'
     | '/profile/profileSettings'
   id:
     | '__root__'
@@ -104,6 +115,7 @@ export interface FileRouteTypes {
     | '/auth/signin'
     | '/auth/signup'
     | '/_app/create/addPlace'
+    | '/_app/place/placeDetail'
     | '/_app/profile/profileSettings'
   fileRoutesById: FileRoutesById
 }
@@ -158,6 +170,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppCreateAddPlaceRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/place/placeDetail': {
+      id: '/_app/place/placeDetail'
+      path: '/place/placeDetail'
+      fullPath: '/place/placeDetail'
+      preLoaderRoute: typeof AppPlacePlaceDetailRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/profile/profileSettings': {
       id: '/_app/profile/profileSettings'
       path: '/profile/profileSettings'
@@ -171,12 +190,14 @@ declare module '@tanstack/react-router' {
 interface AppRouteChildren {
   AppMapRoute: typeof AppMapRoute
   AppCreateAddPlaceRoute: typeof AppCreateAddPlaceRoute
+  AppPlacePlaceDetailRoute: typeof AppPlacePlaceDetailRoute
   AppProfileProfileSettingsRoute: typeof AppProfileProfileSettingsRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
   AppMapRoute: AppMapRoute,
   AppCreateAddPlaceRoute: AppCreateAddPlaceRoute,
+  AppPlacePlaceDetailRoute: AppPlacePlaceDetailRoute,
   AppProfileProfileSettingsRoute: AppProfileProfileSettingsRoute,
 }
 

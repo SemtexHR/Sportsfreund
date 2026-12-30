@@ -1,17 +1,60 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useState } from "react";
 import HeaderGradient from "../../../components/header/HeaderGradient";
+import InputComponent from "../../../components/input/InputComponent";
 
 export const Route = createFileRoute("/_app/profile/profileSettings")({
   component: RouteComponent,
 });
 
 function RouteComponent() {
+  const navigate = useNavigate();
+  checkToken(navigate);
   return (
-    <div>
+    <div className="w-full h-full">
       <HeaderGradient title="Profil" />
+
+      <section className="flex flex-col w-9/10">
+        <h2 className="text-[24px] font-jersey px-5 md:px-10 md:text-[32px] lg:text-[48px]">Benutzer Informationen</h2>
+        <div className="w-full flex justify-evenly">
+          <button className="btnsec w-1/3 h-10" onClick={() => {}}>
+            Passwort ändern
+          </button>
+          <button className="btnsec w-1/3 h-10" onClick={() => {
+            handleLogout(navigate)
+          }}>
+            Abmelden
+          </button>
+        </div>
+
+        <div>
+          <h2 className="text-[24px] font-jersey px-5 md:px-10 md:text-[32px] lg:text-[48px]">Benutzerkonto Verwaltung</h2>
+        </div>
+      </section>
+
     </div>
   );
 }
+
+
+function PasswordChangePopUp({ onClose, navigate }) {
+  const [oldPassword, setOldPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  return (
+    <div className="z-1000 ">
+      <InputComponent name="Altes Passwort" placeholder="Altes Passwort" inp={oldPassword} inpSetter={setOldPassword} />
+      <InputComponent name="Neues Passwort" placeholder="Neues Passwort" inp={newPassword} inpSetter={setNewPassword} />
+      <button className="btnsec" onClick={() => {
+        handleChangePassword({ old_password: oldPassword, new_password: newPassword }, navigate)
+      }}>
+        Passwort ändern
+      </button>
+      <button onClick={() => onClose(false)}>Schliessen</button>
+    </div>
+  );
+}
+
+
 
 // checkToken():
 // This function checks, if there is a token stored in localStorage. If not, it reroutes you to "/auth/signin".
@@ -41,9 +84,12 @@ function RouteComponent() {
 
 // Every API call checks, if your token is still valid and logs you out, if it is not.
 
-const navigate = useNavigate();
 
-function checkToken(){
+
+function checkToken(
+  navigate: ReturnType<typeof useNavigate>
+) {
+
   const token = localStorage.getItem("auth_token");
   if(!token){
     localStorage.removeItem("auth_token");
@@ -58,9 +104,11 @@ interface LogoutResponse {
   error?: string;
 }
 
-async function handleLogout() {
+async function handleLogout(
+  navigate: ReturnType<typeof useNavigate>
+) {
   try {
-    await logoutRequest();
+    await logoutRequest(navigate);
   } catch (err) {
     throw new Error(err instanceof Error ? err.message : "Logout fehlgeschlagen");
   }
@@ -68,9 +116,12 @@ async function handleLogout() {
   navigate({ to: "/auth/signin" });
 }
 
-async function logoutRequest(){
-  const apiUrl: string = "http://localhost:8080/api/user/logout";
+async function logoutRequest(
+  navigate: ReturnType<typeof useNavigate>
+){
+  const apiUrl = "/api/user/logout";
   const token = localStorage.getItem("auth_token");
+
 
   const response = await fetch(apiUrl, {
     method: "POST",
@@ -107,16 +158,16 @@ interface ChangePasswordResponse {
   error?: string;
 }
 
-async function handleChangePassword(payload: ChangePasswordProps) {
+async function handleChangePassword(payload: ChangePasswordProps, navigate: ReturnType<typeof useNavigate>) {
   try {
-    await changePasswordRequest(payload);
+    await changePasswordRequest(payload, navigate);
   } catch (err) {
     throw new Error(err instanceof Error ? err.message : "Passwort-Änderung fehlgeschlagen");
   }
 }
 
-async function changePasswordRequest(payload: ChangePasswordProps){
-  const apiUrl: string = "http://localhost:8080/api/user/changepw";
+async function changePasswordRequest(payload: ChangePasswordProps, navigate: ReturnType<typeof useNavigate>) {
+  const apiUrl = "/api/user/changepw";
   const token = localStorage.getItem("auth_token");
 
   const response = await fetch(apiUrl, {
@@ -149,9 +200,9 @@ interface DeleteUserResponse {
   error?: string;
 }
 
-async function handleDeleteUser() {
+async function handleDeleteUser(navigate: ReturnType<typeof useNavigate>) {
   try {
-    await deleteUserRequest();
+    await deleteUserRequest(navigate);
   } catch (err) {
     throw new Error(err instanceof Error ? err.message : "Löschen fehlgeschlagen");
   }
@@ -159,8 +210,8 @@ async function handleDeleteUser() {
   navigate({ to: "/auth/signin" });
 }
 
-async function deleteUserRequest(){
-  const apiUrl: string = "http://localhost:8080/api/user";
+async function deleteUserRequest(navigate: ReturnType<typeof useNavigate>) {
+  const apiUrl = "/api/user";
   const token = localStorage.getItem("auth_token");
 
   const response = await fetch(apiUrl, {
@@ -172,7 +223,7 @@ async function deleteUserRequest(){
   });
 
   let body = (await response.json()) as DeleteUserResponse;
-  
+
   if (!response.ok || !body.success) {
     if(response.status === 401) {
       localStorage.removeItem("auth_token");

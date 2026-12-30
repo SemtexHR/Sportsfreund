@@ -8,18 +8,20 @@ interface Props {
 }
 
 export default function InputComponent({name,placeholder, inp, inpSetter }: Props) {
+  const isPassword = name.toLowerCase().includes("passwort");
+
   return (
     <div className="flex flex-col w-full px-6 gap-y-2">
       <label htmlFor={name} >
           {name}
       </label>
       <input
-        type="text"
+        type={isPassword ? "password" : "text"}
         name={name}
         id="username"
         placeholder={placeholder}
-        defaultValue={inp}
-        onChange={() => inpSetter(inp)}
+        value={inp}
+        onChange={(e) => inpSetter(e.target.value)}
         className="border-2 border-torquise-600 rounded-[5px] w-full p-2 bg-gray-200 focus:outline-none focus:border-torquise-400 transition-all"
         required
       />

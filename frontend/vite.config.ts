@@ -5,6 +5,14 @@ import { tanstackRouter } from "@tanstack/router-plugin/vite";
 
 // https://vite.dev/config/
 export default defineConfig({
+  server: {
+    proxy: {
+      "/api": {
+        target: "http://php-apache",
+        changeOrigin: true,
+      },
+    },
+  },
   fmt: {},
   lint: {
     plugins: ["react", "typescript", "oxc"],
