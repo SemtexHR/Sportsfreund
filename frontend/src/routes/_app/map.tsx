@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import HeaderGradient from "../../components/header/HeaderGradient";
 import MapView from "../../components/MapElements/MapView";
 import PlaceSearch from "../../components/search/placeSearch.tsx";
@@ -56,4 +56,171 @@ function SearchIcon() {
       <path d="m20 20-4-4" />
     </svg>
   );
+}
+
+// checkToken():
+// This function checks, if there is a token stored in localStorage. If not, it reroutes you to "/auth/signin".
+//
+// Call this function at the start of the site.
+
+
+// SPORTPLÄTZE ABFRAGEN: (GET)
+// To load nearby places call handleFindPlaces with FindPlacesProps as payload.
+//
+// FindPlacesProps needs:
+//    breitengrad (number)
+//    laengengrad (number)
+//    umkreis (number)
+//
+// handleFindPlaces returns an array on PlaceMarkers, which can then be rendered
+
+
+// SPORTPLÄTZE SUCHEN: (GET)
+// To search for places call handleSearchPlaces with SearchPlacesProps as payload.
+//
+// SearchPlacesProps needs:
+//    name (string)
+//    breitengrad (number, optional)
+//    laengengrad (number, optional)
+//    zeit (number, optional)
+//
+// handleSearchPlaces returns an array of PlaceInfo, which contain all infos about the place
+
+
+// Every API call checks, if your token is still valid and logs you out, if it is not.
+
+const navigate = useNavigate();
+
+function checkToken(){
+  const token = localStorage.getItem("auth_token");
+  if(!token){
+    localStorage.removeItem("auth_token");
+    navigate({to: "/auth/signin"});
+  }
+}
+
+// sportplätze abfragen
+interface PlaceMarker {
+  id: number;
+  name: string;
+  breitengrad: number;
+  laengengrad: number;
+  beschreibung: string;
+}
+
+interface FindPlacesResponse {
+  success: boolean;
+  data?: PlaceMarker[];
+  error?: string;
+}
+
+interface FindPlacesProps{
+  breitengrad: number;
+  laengengrad: number;
+  umkreis: number;
+}
+
+async function handleFindPlaces(payload: FindPlacesProps): Promise<PlaceMarker[]>{
+  try {
+    const result = await FindPlacesRequest(payload);
+    return result.data ?? [];
+  } catch (err) {
+    throw new Error (err instanceof Error ? err.message : "Es konnten keine Sportplätze geladen werden");
+  }
+}
+
+async function FindPlacesRequest(payload: FindPlacesProps): Promise<FindPlacesResponse>{
+  const token = localStorage.getItem("auth_token");
+
+  const url = new URL("http://localhost:8080/api/sportplaetze");
+  url.searchParams.set("breitengrad", String(payload.breitengrad));
+  url.searchParams.set("laengengrad", String(payload.laengengrad));
+  url.searchParams.set("umkreis", String(payload.umkreis));
+
+  const response = await fetch(url.toString(), {
+    method: "GET",
+    headers: {
+      Accept: "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  const body = (await response.json()) as FindPlacesResponse;
+
+  if(!response.ok || !body.success){
+    if(response.status === 401) {
+      localStorage.removeItem("auth_token");
+      navigate({to: "/auth/signin"});
+      throw new Error("Sitzung abgelaufen. Bitte erneut einloggen.");
+    } else {
+      throw new Error(body.error ?? `HTTP-Fehler: ${response.status}`);
+    }
+  }
+
+  return body;
+}
+
+// sportplätze suchen
+interface PlaceInfo{
+  id: number;
+  name: string;
+  breitengrad: number;
+  laengengrad: number;
+  beschreibung: string;
+  personen: number;
+  entfernung?: number;
+}
+
+interface SearchPlacesResponse{
+  success: boolean;
+  data?: PlaceInfo[];
+  error?: string;
+}
+
+interface SearchPlacesProps{
+  name: string;
+  breitengrad?: number;
+  laengengrad?: number;
+  zeit?: number;
+}
+
+async function handleSearchPlaces(payload: SearchPlacesProps): Promise<PlaceInfo[]>{
+  try {
+    const result = await SearchPlacesRequest(payload);
+    return result.data ?? [];
+  } catch (err) {
+    throw new Error (err instanceof Error ? err.message : "Es konnten keine Sportplätze geladen werden");
+  }
+}
+
+async function SearchPlacesRequest(payload: SearchPlacesProps): Promise<SearchPlacesResponse>{
+  const token = localStorage.getItem("auth_token");
+
+  const url = new URL("http://localhost:8080/api/sportplaetze/suche");
+  url.searchParams.set("name", String(payload.name));
+  if(payload.breitengrad !== undefined) url.searchParams.set("breitengrad", String(payload.breitengrad));
+  if(payload.laengengrad !== undefined) url.searchParams.set("laengengrad", String(payload.laengengrad));
+  if(payload.zeit !== undefined) url.searchParams.set("zeit", String(payload.zeit));
+
+  const response = await fetch(url.toString(), {
+    method: "GET",
+    headers: {
+      Accept: "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  const body = (await response.json()) as SearchPlacesResponse;
+
+  if(!response.ok || !body.success){
+    if(response.status === 401) {
+      localStorage.removeItem("auth_token");
+      navigate({to: "/auth/signin"});
+      throw new Error("Sitzung abgelaufen. Bitte erneut einloggen.");
+    } else {
+      throw new Error(body.error ?? `HTTP-Fehler: ${response.status}`);
+    }
+  }
+
+  return body;
 }
