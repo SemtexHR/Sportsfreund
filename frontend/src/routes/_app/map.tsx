@@ -58,6 +58,37 @@ function SearchIcon() {
   );
 }
 
+// checkToken():
+// This function checks, if there is a token stored in localStorage. If not, it reroutes you to "/auth/signin".
+//
+// Call this function at the start of the site.
+
+
+// SPORTPLÄTZE ABFRAGEN: (GET)
+// To load nearby places call handleFindPlaces with FindPlacesProps as payload.
+//
+// FindPlacesProps needs:
+//    breitengrad (number)
+//    laengengrad (number)
+//    umkreis (number)
+//
+// handleFindPlaces returns an array on PlaceMarkers, which can then be rendered
+
+
+// SPORTPLÄTZE SUCHEN: (GET)
+// To search for places call handleSearchPlaces with SearchPlacesProps as payload.
+//
+// SearchPlacesProps needs:
+//    name (string)
+//    breitengrad (number, optional)
+//    laengengrad (number, optional)
+//    zeit (number, optional)
+//
+// handleSearchPlaces returns an array of PlaceInfo, which contain all infos about the place
+
+
+// Every API call checks, if your token is still valid and logs you out, if it is not.
+
 const navigate = useNavigate();
 
 function checkToken(){
@@ -165,7 +196,7 @@ async function handleSearchPlaces(payload: SearchPlacesProps): Promise<PlaceInfo
 async function SearchPlacesRequest(payload: SearchPlacesProps): Promise<SearchPlacesResponse>{
   const token = localStorage.getItem("auth_token");
 
-  const url = new URL("http://localhost:8080/api/sportplaetze/search");
+  const url = new URL("http://localhost:8080/api/sportplaetze/suche");
   url.searchParams.set("name", String(payload.name));
   if(payload.breitengrad !== undefined) url.searchParams.set("breitengrad", String(payload.breitengrad));
   if(payload.laengengrad !== undefined) url.searchParams.set("laengengrad", String(payload.laengengrad));

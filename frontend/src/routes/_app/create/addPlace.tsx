@@ -5,15 +5,42 @@ export const Route = createFileRoute("/_app/create/addPlace")({
   component: RouteComponent,
 });
 
-// checkToken() prüft, ob ein Token gespeichert ist, leitet an "/auth/signin" weiter, wenn nicht
-// handleAddPlace(payload) fügt einen neuen Sportplatz hinzu, verwendet die Daten aus AddPlaceProps
-
 function RouteComponent() {
   return (
     <div>
       <HeaderGradient title="Sportplatz hinzufügen" />
     </div>
   );
+}
+
+// checkToken():
+// This function checks, if there is a token stored in localStorage. If not, it reroutes you to "/auth/signin"
+//
+// Call this function at the start of the site.
+
+
+// SPORTPLÄTZE-REGISTRIEREN: (POST)
+// To add a new place call handleAddPlace with AddPlaceProps as payload 
+//
+// AddPlaceProps needs:
+//    name (string)
+//    beschreibung (string)
+//    laengengrad (number)
+//    breitengrad (number)
+//
+// After the new place is added, handleAddPlace reroutes you to "/map"
+
+
+// Every API call checks, if your token is still valid and logs you out, if it is not.
+
+const navigate = useNavigate();
+
+function checkToken(){
+  const token = localStorage.getItem("auth_token");
+  if(!token){
+    localStorage.removeItem("auth_token");
+    navigate({to: "/auth/signin"});
+  }
 }
 
 interface AddPlaceProps {
@@ -30,16 +57,6 @@ interface AddPlaceResponse {
   data?: {
     id?: string;
   };
-}
-
-const navigate = useNavigate();
-
-function checkToken(){
-  const token = localStorage.getItem("auth_token");
-  if(!token){
-    localStorage.removeItem("auth_token");
-    navigate({to: "/auth/signin"});
-  }
 }
 
 async function handleAddPlace(payload: AddPlaceProps) {

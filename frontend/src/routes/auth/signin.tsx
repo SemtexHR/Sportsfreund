@@ -16,6 +16,15 @@ function RouteComponent() {
   );
 }
 
+// LOGIN: (POST)
+// To login call handleLogin with LoginProps as payload
+//
+// LoginProps needs:
+//    username (string)
+//    password (string)
+//
+// After the login handleLogin sets "auth_token" in localStorage and reroutes you to "/map"
+
 interface LoginProps {
   username: string;
   password: string;

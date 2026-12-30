@@ -13,6 +13,34 @@ function RouteComponent() {
   );
 }
 
+// checkToken():
+// This function checks, if there is a token stored in localStorage. If not, it reroutes you to "/auth/signin".
+//
+// Call this function at the start of the site.
+
+
+// LOGOUT: (POST)
+// To log the current user out call handleLogout() (no payload needed).
+//
+// After logging out (and removing "auth_token" from localStorage), handleLogout reroutes you to "/auth/signin".
+
+
+// PASSWORT ÄNDERN: (POST)
+// To change the password call handleChangePassword with ChangePasswordProps as payload.
+//
+// ChangePasswordProps needs:
+//    old_password (string)
+//    new_password (string)
+
+
+// ACCOUNT LÖSCHEN: (DELETE)
+// To delete the current user account call handleDeleteUser() (no payload needed).
+//
+// After deleting the account (and removing "auth_token" from localStorage), handleDeleteUser reroutes you to "/auth/signin".
+
+
+// Every API call checks, if your token is still valid and logs you out, if it is not.
+
 const navigate = useNavigate();
 
 function checkToken(){

@@ -9,6 +9,15 @@ function RouteComponent() {
   return <div>Hello "/auth/signup"!</div>;
 }
 
+// SIGN UP: (POST)
+// To login call handleSignUp with SignUpProps as payload
+//
+// SignUpProps needs:
+//    username (string)
+//    password (string)
+//
+// After the sign up handleSignUp reroutes you to "/auth/signin"
+
 interface SignUpProps {
   username: string;
   password: string;

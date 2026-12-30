@@ -13,6 +13,41 @@ function RouteComponent() {
   );
 }
 
+// checkToken():
+// This function checks, if there is a token stored in localStorage. If not, it reroutes you to "/auth/signin".
+//
+// Call this function at the start of the site.
+
+
+// ANWESENHEIT ABFRAGEN: (GET)
+// To get attendance info call handleGetAttendance with GetAttendanceProps as payload.
+//
+// GetAttendanceProps needs:
+//    id (number)
+//    zeit (string, optional)
+//
+// handleGetAttendance returns an Attendance object with the requested attendance data
+
+
+// ANWESENHEIT HINZUFÜGEN: (POST)
+// To add attendance call handleAddAttendance with AddAttendanceProps as payload.
+//
+// AddAttendanceProps needs:
+//    id (number)
+//    von (string)
+//    bis (string)
+
+
+// ANWESENHEIT LÖSCHEN: (DELETE)
+// To delete attendance call handleDeleteAttendance with DeleteAttendanceProps as payload.
+//
+// DeleteAttendanceProps needs:
+//    id (number)
+//    von (string)
+//    bis (string)
+
+
+// Every API call checks, if your token is still valid and logs you out, if it is not.
 
 const navigate = useNavigate();
 
