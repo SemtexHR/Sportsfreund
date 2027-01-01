@@ -10,6 +10,7 @@ services:
       MARIADB_PASSWORD: app_secret
     volumes:
       - ./mariadb_data:/var/lib/mysql
+      - ./backend/database/SPF_Datenbank_v1.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
     ports:
       - "3306:3306"
     networks:
